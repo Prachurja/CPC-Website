@@ -1,0 +1,67 @@
+import { Link } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import logo from "@/assets/logo.png";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+export default function Navbar() {
+  const { user } = useAuth();
+
+  const isMentorOrSupervisor = user?.role === "mentor" || user?.role === "supervisor";
+  const isSupervisor = user?.role === "supervisor";
+
+  return (
+    <nav className="w-screen flex items-center justify-between p-3 bg-sidebar text-background">
+      {/* Logo */}
+      <Link to="/tutorials" className="flex gap-3 items-center">
+        <img src={logo} alt="CPC Logo" className="h-15" />
+        <p className="text-4xl font-semibold">CPC</p>
+      </Link>
+
+      {/* Nav Links */}
+      <div className="flex justify-between gap-10">
+        <Link to="/tutorials">Tutorials</Link>
+        <Link to="/leaderboard">Leaderboard</Link>
+        <Link to="/about">About</Link>
+        {isMentorOrSupervisor && (
+          <DropdownMenu>
+            <DropdownMenuTrigger>Admin Options ▾</DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem asChild>
+                <Link to="/admin-options/assignments">Assignments</Link>
+              </DropdownMenuItem>
+              {isSupervisor && (
+                <DropdownMenuItem asChild>
+                  <Link to="/admin-options/verify-accounts">Verify Accounts</Link>
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+      </div>
+
+      {/* Auth */}
+      <div className="flex gap-3">
+        {!user ? (
+          <>
+            <Button asChild>
+              <Link to="/login">Log in</Link>
+            </Button>
+            <Button asChild>
+              <Link to="/signup">Sign up</Link>
+            </Button>
+          </>
+        ) : (
+          <Button asChild>
+            <Link to="/my-account">My Account</Link>
+          </Button>
+        )}
+      </div>
+    </nav>
+  );
+}

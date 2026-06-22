@@ -1,0 +1,74 @@
+landing page will fetch
+1) users, top 3 -> their names and their points are needed
+2) it will fetch.. tutorials in sorted order, and for any tutorial that's like.. posted within the past two weeks
+3) for the logged in user, it will fetch the top three tutorials that were recently OPENED
+4) and for each of the tutorials that are displayed, the whole levelId's array will be brought, and used to like.. make links for each of the levels
+clicking on the levels allows you to jump to that level PROVIDED THAT YOU'RE signed in
+HEY YOU COMPLETELY FORGOT ABOUT THE COLOUR THINNNGGGGGGG like it will allow you to jump to a level by clicking on the circle and also the circle will show the colours but Im thinking it will need you to like.. load the tutorialattempt and also the levelattempts so maybe it's too expensive for a landing page, and we should abandon the feature, all they do is just click on the open tutorial, it will take them to the last visited page, if that doesn't exist the last visited page will be the first page
+
+5) also it would check for the account verification status, like if it's a REJECTED account, then it would essentially act like.. not an account, and it would show some kind of message like "your account has been rejected if you think that's a mistake contact one of the bhaiyas"
+
+
+verify accounts page
+1) I guess this would be a patch update? like, we would submit account type, if account type same as before, then no need to change, if account type DIFFERENT than before, yes change is needed
+accepted neutral rejected, okay
+
+
+tutorials page (not hackerrank)
+1) ok so each user, for each tutorial, only one tutorialprogress, whether they submit it or not, open korlei jinishta create hoye jabe
+2) for each of the levels in the tutorial, we display the circles that allow you to jump to that level
+aaaand we also check the tutorialprogress for the levelprogresses array, and for each of those, the status thing, we apply it to the circle
+3) when you open a particular level, the last opened level thing of the tutorialprogress gets set to that
+4) when you edit, it create an ACTIVE levelattempt, and it then creates a levelprogress containing THE SUBMISSIONS OF this levelattempt
+5) btw when you open a tutorial, all of the submission requirements will be fetched and they would be applied
+and then we check if there's a levelprogress, if it's not there, we just leave
+otherwise the levelprogress will be opened and then we'll look for active levelattempt, then we apply everything that's there (if there is anything that is)
+if there is nothing there, when student SUBMITS something, an active levelattempt is immediately created
+when they hit submit then.. the status of the levelattempt is just made from active to pending
+6) when the time hits the class end time, a dialog will pop up from the file storage bubble thing and it will go "class will end soon. save your work now and upload it, so that you can continue working on it at home, earn points at home, rank up, AS WELL AS A VIDEO OF HOW TO DO IT" separate video for hackerrank, separate video for python
+
+
+
+
+
+version control page
+1) soooo when a user hits submit, then it is converted to pending, and the current workspace is cleared out, like there would be no new active levelattempt
+2) they can, however, copy a rejected or an accepted submission, which would make all of the files of that one get copied into the active one, if there is one, otherwise it'd be created
+3) they can also EDIT the pending one, ONLY IF THE MENTOR IS NOT ACTIVELY CHECKING IT, if the mentor is actively checking it then they would be blocked from doing that, what editing would do would basically DELETE the active one, and then change the pending one to active
+
+
+hackerrank page
+1) there'd be a hackerrank login screen sort of at the start of the tutorial
+soo if their main hackerrank account is attached to their account, they would be able to use it
+like it would show a button called "use main account" otherwise the button would be greyed
+alternative would be to create a temporary account
+soo if the main account option is clicked, the details from their account would just be referenced there, it wouldn't really be "copied", just referenced
+
+
+
+
+leaderboards
+1) ok so for regular leaderboard, we would get everything sorted by the total points on their user account, also the person holding the account, their stuff would be shown
+2) for the tutorial leaderboard, we would get all of the tutorialattempts, since each person has a tutorialattempt if they open the tutorial, and also we would get the tutorialattempts that ACTUALLY HAVE POINTS, like whenever you submit something and it's pending, you get a point
+
+
+My Account
+1) it would fetch all of the data of the student, like name graduation year display name profile pic
+2) it would look through all of the users in the database, compare totalpoints, and see what the rank of this person is
+3) then for each tutorial, it would do the same
+
+
+
+Another person's account
+same thing as the my account one, except for the particular student that we care about, without the buttoms for the security part, that's all
+
+
+
+Create tutorial
+1) fields that are in the whiteboard, that's all
+if it's a hackerrank contest, I guess in the NEXT page, what would happen, is that it will ask for contest link
+2) 
+
+
+Hackerrank input in things page
+1) 
