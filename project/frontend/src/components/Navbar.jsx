@@ -49,10 +49,10 @@ export default function Navbar() {
       <div className="flex gap-3">
         {!user ? (
           <>
-            <Button asChild>
+            <Button size="sm" asChild>
               <Link to="/login">Log in</Link>
             </Button>
-            <Button asChild>
+            <Button size="sm" asChild>
               <Link to="/signup">Sign up</Link>
             </Button>
           </>
