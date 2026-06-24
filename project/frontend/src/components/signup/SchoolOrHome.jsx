@@ -1,12 +1,9 @@
 import { Button } from "../ui/button";
 import logo from "@/assets/logo.png";
-import { useRef } from "react";
 import { FaHome } from "react-icons/fa";
 import { FaSchool } from "react-icons/fa6";
 
-const SchoolOrHome = ({onPrev, onSubmit}) => {
-  const profilePictureRef = useRef(null)
-
+const SchoolOrHome = ({registrationData, setRegistrationData, onPrev, onSubmit}) => {
   return (
     <div className="flex px-60 py-12 justify-between">
       <div className="flex flex-col gap-12">
@@ -24,12 +21,12 @@ const SchoolOrHome = ({onPrev, onSubmit}) => {
                     <p className="font-semibold">Place of login</p>
                     <p className="italic">Click to select</p>
                 </div>
-                <div className="flex w-full">
-                    <div className="flex-1 border py-2 border-foreground flex items-center flex-col gap-1 rounded-tl-lg rounded-bl-lg">
+                <div className="flex w-full select-none">
+                    <div onClick={() => setRegistrationData({...registrationData, temporary: false})} className={`flex-1 border py-2 border-foreground flex items-center flex-col gap-1 rounded-tl-lg rounded-bl-lg ${!registrationData.temporary ? "bg-primary/50" : "hover:bg-primary/10"}`}>
                         <FaHome className="text-5xl" />
                         <p>Home</p>
                     </div>
-                    <div className="flex-1 border py-2 border-foreground flex items-center flex-col gap-1 rounded-tr-lg rounded-br-lg">
+                    <div onClick={() => setRegistrationData({...registrationData, temporary: true})} className={`flex-1 border py-2 border-foreground flex items-center flex-col gap-1 rounded-tr-lg rounded-br-lg ${registrationData.temporary ? "bg-primary/50" : "hover:bg-primary/10"}`}>
                         <FaSchool className="text-5xl" />
                         <p>School</p>
                     </div>

@@ -7,6 +7,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+      minLength: 1
     },
 
     graduationYear: {
@@ -27,6 +28,7 @@ const userSchema = new mongoose.Schema(
 
         format: {
           type: String,
+          
         },
       },
       default: null
@@ -69,12 +71,14 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Invalid email"]
     },
 
     password: {
       type: String,
       required: true,
-      selected: false
+      selected: false,
+      minLength: 8
     },
 
     hackerrankProfile: {

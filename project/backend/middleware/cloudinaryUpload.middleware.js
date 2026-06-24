@@ -1,4 +1,4 @@
-import uploadFile from "../utils/uploadFile.js";
+import uploadFile from "../utils/uploadFile.utils.js";
 
 async function cloudinaryUpload(req, res, next) {
   try {

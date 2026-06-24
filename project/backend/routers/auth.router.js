@@ -5,14 +5,14 @@ import {
   login,
 } from "../controllers/auth.controller.js";
 
-import upload from "../middleware/upload.middleware.js";
+import multerUpload from "../middleware/multerUpload.middleware.js";
 import cloudinaryUpload from "../middleware/cloudinaryUpload.middleware.js";
 
 const router = express.Router();
 
 router.post(
   "/signup",
-  upload.fields([
+  multerUpload.fields([
     {
       name: "profilePicture",
       maxCount: 1,

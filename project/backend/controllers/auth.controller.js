@@ -1,5 +1,5 @@
 import User from "../models/user.model.js";
-import generateToken from "../utils/generateToken.js";
+import generateToken from "../utils/generateToken.utils.js";
 
 export const signup = async (req, res, next) => {
   try {
@@ -10,7 +10,6 @@ export const signup = async (req, res, next) => {
       email,
       password,
       temporary,
-
       mainHackerrankUsername,
     } = req.body;
 

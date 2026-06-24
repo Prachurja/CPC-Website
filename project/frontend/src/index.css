@@ -69,8 +69,10 @@
     --input-background: #FFFFFF;
     --input-foreground: #256A4C;
     --input-border: #256A4C;
+    --input-border-error: rgb(255, 122, 122);
     
-    --ring: oklch(0.737 0.021 106.9); /* DIDNT DEFINE THIS ONE */
+    --ring: #A3D8C7;
+    --ring-error: rgb(255, 148, 148);
     --chart-1: oklch(0.845 0.143 164.978); /* DIDNT DEFINE THIS ONE */
     --chart-2: oklch(0.696 0.17 162.48); /* DIDNT DEFINE THIS ONE */
     --chart-3: oklch(0.596 0.145 163.225); /* DIDNT DEFINE THIS ONE */

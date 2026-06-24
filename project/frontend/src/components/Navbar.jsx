@@ -16,7 +16,7 @@ export default function Navbar() {
   const isSupervisor = user?.role === "supervisor";
 
   return (
-    <nav className="w-screen flex items-center justify-between p-3 bg-sidebar text-background">
+    <nav className="w-full flex items-center justify-between p-3 bg-sidebar text-background">
       {/* Logo */}
       <Link to="/tutorials" className="flex gap-3 items-center">
         <img src={logo} alt="CPC Logo" className="h-15" />
@@ -25,9 +25,9 @@ export default function Navbar() {
 
       {/* Nav Links */}
       <div className="flex justify-between gap-10">
-        <Link to="/tutorials">Tutorials</Link>
-        <Link to="/leaderboard">Leaderboard</Link>
-        <Link to="/about">About</Link>
+        <Link to="/tutorials" className="text-shadow-lg hover:underline">Tutorials</Link>
+        <Link to="/leaderboard" className="text-shadow-lg hover:underline">Leaderboard</Link>
+        <Link to="/about" className="text-shadow-lg hover:underline">About</Link>
         {isMentorOrSupervisor && (
           <DropdownMenu>
             <DropdownMenuTrigger>Admin Options ▾</DropdownMenuTrigger>

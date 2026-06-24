@@ -5,10 +5,19 @@ import dotenv from "dotenv";
 import authRouter from "./routers/auth.router.js";
 import errorHandler from "./middleware/errorHandler.middleware.js";
 
+import cors from 'cors';
+
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+app.use(cors({
+  origin: 'http://localhost:5173', // your Vite frontend URL
+  credentials: true,               // required if you're sending cookies (JWT httpOnly)
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
 
 app.use(express.json());
 

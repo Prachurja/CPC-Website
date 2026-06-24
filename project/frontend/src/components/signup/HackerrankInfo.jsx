@@ -5,8 +5,9 @@ import curlyBracket from "@/assets/curly-bracket.png";
 import { FaUpload } from "react-icons/fa";
 import { useRef } from "react";
 import { FaArrowDown } from "react-icons/fa6";
+import FieldWithError from "../utils/FieldWithError";
 
-const HackerrankInfo = ({onPrev, onNext}) => {
+const HackerrankInfo = ({registrationData, setRegistrationData, registrationDataErrors, setRegistrationDataErrors, onPrev, onNext}) => {
   const hackerrankProfileScreenshotRef = useRef(null)
 
   return (
@@ -21,13 +22,21 @@ const HackerrankInfo = ({onPrev, onNext}) => {
         </div>
 
         <div className="flex gap-3 flex-col relative">
-          <Input placeholder="Hackerrank Username" />
+          <FieldWithError fieldName="mainHackerrankUsername" errorsObject={registrationDataErrors}>
+            <Input value={registrationData.mainHackerrankUsername} onChange={e => setRegistrationData({...registrationData, mainHackerrankUsername: e.target.value})} id="mainHackerrankUsername" name="mainHackerrankUsername" type="text" placeholder="Hackerrank username" />
+          </FieldWithError>
           
-          <input ref={hackerrankProfileScreenshotRef} type="file" className="hidden" />
-          <Button className="justify-start gap-5 font-normal h-10 border border-(--input-border)" onClick={() => hackerrankProfileScreenshotRef.current.click()}>
-            <p>Upload screenshot of Hackerrank profile</p>
-            <FaUpload />
-          </Button>
+          <FieldWithError fieldName="hackerrankProfileScreenshot" errorsObject={registrationDataErrors}>
+            <Button
+              type="button"
+              className="gap-5 font-normal h-10 border border-(--input-border)"
+              onClick={() => profilePictureRef.current.click()}
+            >
+              <p>Upload Profile Picture</p>
+              <FaUpload />
+            </Button>
+            <Input onChange={e => setRegistrationData({...registrationData, profilePicture: e.target.files[0]})} id="hackerrankProfileScreenshot" name="hackerrankProfileScreenshot" ref={hackerrankProfileScreenshotRef} type="file" className="hidden" accept="image/*" />
+          </FieldWithError>
 
           <div className="items-center flex gap-2 h-full absolute -right-25">
             <img src={curlyBracket} className="h-full" alt="" />
