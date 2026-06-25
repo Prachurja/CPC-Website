@@ -1,5 +1,6 @@
 import User from "../models/user.model.js";
 import generateToken from "../utils/generateToken.utils.js";
+import bcrypt from "bcrypt";
 
 export const signup = async (req, res, next) => {
   try {
@@ -13,25 +14,9 @@ export const signup = async (req, res, next) => {
       mainHackerrankUsername,
     } = req.body;
 
-    const missingFields = [];
-
-    if (!fullName) missingFields.push("fullName");
-    if (!graduationYear) missingFields.push("graduationYear");
-    if (!joinedSession) missingFields.push("joinedSession");
-    if (!email) missingFields.push("email");
-    if (!password) missingFields.push("password");
-
-    if (missingFields.length > 0) {
-      return res.status(400).json({
-        success: false,
-        message: "Missing required fields",
-        missingFields,
-      });
-    }
-
-    const existingUser = await User.findOne({
+    const existingUser = email ? await User.findOne({
       email: email.toLowerCase(),
-    });
+    }) : false
 
     if (existingUser) {
       return res.status(409).json({
@@ -68,7 +53,11 @@ export const signup = async (req, res, next) => {
       };
     }
 
-    const user = await User.create(userData);
+    const user = new User(userData);
+    await user.validate()
+
+    user.password = await bcrypt.hash(password,10);
+    await user.save({ validateBeforeSave: false })
 
     const token = generateToken(
       user._id,
@@ -85,6 +74,7 @@ export const signup = async (req, res, next) => {
     return res.status(201).json({
       success: true,
       message: "Account created successfully",
+      data: {user}
     });
   } catch (error) {
     next(error)
@@ -141,7 +131,8 @@ export const login = async (req, res, next) => {
 
     return res.status(200).json({
       success: true,
-      message: "Login successful"
+      message: "Login successful",
+      data: {user}
     });
   } catch (error) {
     next(error)

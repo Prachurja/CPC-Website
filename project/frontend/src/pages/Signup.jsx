@@ -3,6 +3,8 @@ import BasicInfo from "../components/signup/BasicInfo";
 import HackerrankInfo from "../components/signup/HackerrankInfo";
 import SchoolOrHome from "../components/signup/SchoolOrHome";
 import { showToast } from "@/utils/showToast";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
 
 const Signup = () => {
   const [page, setPage] = useState(1);
@@ -18,6 +20,9 @@ const Signup = () => {
     temporary: true
   })
   const [registrationDataErrors, setRegistrationDataErrors] = useState({})
+
+  const navigate = useNavigate()
+  const { login } = useAuth()
 
   return (
     <>
@@ -35,8 +40,13 @@ const Signup = () => {
           body: formData
         })
 
-        const data = await res.json()
-        showToast(data, res.status)
+        const resBody = await res.json()
+        showToast(resBody, res.status)
+
+        if(resBody?.success) {
+          login(resBody.data.user)
+          navigate("/tutorials")
+        }
       }} />}
     </>
   );

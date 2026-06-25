@@ -1,7 +1,6 @@
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
-import logo from "@/assets/logo.png";
-import curlyBracket from "@/assets/curly-bracket.png";
+import logo from "@/assets/logo.svg";
 import { FaUpload } from "react-icons/fa";
 import { useRef } from "react";
 import { FaArrowDown } from "react-icons/fa6";
@@ -38,8 +37,8 @@ const HackerrankInfo = ({registrationData, setRegistrationData, registrationData
             <Input onChange={e => setRegistrationData({...registrationData, profilePicture: e.target.files[0]})} id="hackerrankProfileScreenshot" name="hackerrankProfileScreenshot" ref={hackerrankProfileScreenshotRef} type="file" className="hidden" accept="image/*" />
           </FieldWithError>
 
-          <div className="items-center flex gap-2 h-full absolute -right-25">
-            <img src={curlyBracket} className="h-full" alt="" />
+          <div className="items-center flex gap-2 h-full absolute -right-28">
+            <p className="text-8xl pb-4 font-extralight">{"}"}</p>
             <p className="text-sm italic">(optional)</p>
           </div>
         </div>

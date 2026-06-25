@@ -1,13 +1,22 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.svg";
 import { Button } from "@/components/ui/button";
+import defaultPfp from "@/assets/default-pfp.jpg"
+
+import {
+  Avatar,
+  AvatarImage,
+} from "@/components/ui/avatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+
 
 export default function Navbar() {
   const { user } = useAuth();
@@ -57,9 +66,24 @@ export default function Navbar() {
             </Button>
           </>
         ) : (
-          <Button asChild>
-            <Link to="/my-account">My Account</Link>
-          </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full">
+                  <Avatar>
+                    <AvatarImage src={user?.profilePicture?.url ? user.profilePictureurl : defaultPfp} />
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuGroup>
+                  <DropdownMenuItem>Profile stats</DropdownMenuItem>
+                  <DropdownMenuItem>Change account details</DropdownMenuItem>
+                  <DropdownMenuItem>Hackerrank details</DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>Logout</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
         )}
       </div>
     </nav>

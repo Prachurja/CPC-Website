@@ -1,6 +1,6 @@
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.svg";
 import { FaUpload } from "react-icons/fa";
 import { useRef } from "react";
 

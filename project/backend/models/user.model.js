@@ -5,14 +5,14 @@ const userSchema = new mongoose.Schema(
   {
     fullName: {
       type: String,
-      required: true,
+      required: [true, "You have to provide your full name"],
       trim: true,
       minLength: 1
     },
 
     graduationYear: {
       type: String,
-      required: true,
+      required: [true, "You have to provide your graduation year"],
       match: [/^\d{4}$/, "Graduation year must be in YYYY format"],
     },
 
@@ -36,7 +36,7 @@ const userSchema = new mongoose.Schema(
 
     joinedSession: {
       type: String,
-      required: true,
+      required: [true, "You have to provide the session in which you joined CPC"],
       validate: [
         {
           validator: function (value) {
@@ -67,18 +67,18 @@ const userSchema = new mongoose.Schema(
 
     email: {
       type: String,
-      required: true,
+      required: [true, "You have to provide your email"],
       unique: true,
       lowercase: true,
       trim: true,
-      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Invalid email"]
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Your email is invalid"]
     },
 
     password: {
       type: String,
-      required: true,
+      required: [true, "You have to provide your password"],
       selected: false,
-      minLength: 8
+      minLength: [8, "Password must be at least 8 characters long"]
     },
 
     hackerrankProfile: {
@@ -155,17 +155,6 @@ const userSchema = new mongoose.Schema(
     },
   }
 );
-
-userSchema.pre("save", async function () {
-  if (!this.isModified("password")) {
-    return;
-  }
-  
-  this.password = await bcrypt.hash(
-    this.password,
-    10
-  );
-});
 
 userSchema.methods.comparePassword = async function (
   candidatePassword
