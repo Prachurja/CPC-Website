@@ -5,6 +5,7 @@ import SchoolOrHome from "../components/signup/SchoolOrHome";
 import { showToast } from "@/utils/showToast";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { api } from "@/utils/api";
 
 const Signup = () => {
   const [page, setPage] = useState(1);
@@ -22,7 +23,7 @@ const Signup = () => {
   const [registrationDataErrors, setRegistrationDataErrors] = useState({})
 
   const navigate = useNavigate()
-  const { login } = useAuth()
+  const { setUser } = useAuth()
 
   return (
     <>
@@ -35,7 +36,7 @@ const Signup = () => {
           formData.append(key, value)
         })
         
-        const res = await fetch("http://localhost:5000/auth/signup", {
+        const res = await api("/auth/signup", {
           method: "POST",
           body: formData
         })
@@ -44,7 +45,7 @@ const Signup = () => {
         showToast(resBody, res.status)
 
         if(resBody?.success) {
-          login(resBody.data.user)
+          setUser(resBody.data.user)
           navigate("/tutorials")
         }
       }} />}

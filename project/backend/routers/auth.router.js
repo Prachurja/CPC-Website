@@ -3,10 +3,12 @@ import express from "express";
 import {
   signup,
   login,
+  me,
 } from "../controllers/auth.controller.js";
 
 import multerUpload from "../middleware/multerUpload.middleware.js";
 import cloudinaryUpload from "../middleware/cloudinaryUpload.middleware.js";
+import requireAuth from "../middleware/requireAuth.middleware.js";
 
 const router = express.Router();
 
@@ -29,6 +31,12 @@ router.post(
 router.post(
   "/login",
   login
+);
+
+router.get(
+  "/me",
+  requireAuth,
+  me
 );
 
 export default router;

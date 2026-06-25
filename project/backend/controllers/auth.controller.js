@@ -138,3 +138,8 @@ export const login = async (req, res, next) => {
     next(error)
   }
 };
+
+export const me = async (req, res) => {
+  const user = await User.findById(req.userId);
+  return res.json({ success: true, data: {user} });
+};
