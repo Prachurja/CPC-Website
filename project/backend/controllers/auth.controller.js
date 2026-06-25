@@ -26,10 +26,10 @@ export const signup = async (req, res, next) => {
     }
 
     const profilePicture =
-      req.uploadedUrls?.profilePicture;
+      req.uploadedFiles?.profilePicture;
 
     const hackerrankProfileScreenshot =
-      req.uploadedUrls?.hackerrankProfileScreenshot;
+      req.uploadedFiles?.hackerrankProfileScreenshot;
 
     const userData = {
       fullName,
@@ -143,3 +143,8 @@ export const me = async (req, res) => {
   const user = await User.findById(req.userId);
   return res.json({ success: true, data: {user} });
 };
+
+export const logout = async (req, res) => {
+  res.clearCookie("token")
+  return res.json({ success: true, message: "You've been successfully logged out" })
+}

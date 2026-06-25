@@ -29,12 +29,12 @@ const HackerrankInfo = ({registrationData, setRegistrationData, registrationData
             <Button
               type="button"
               className="gap-5 font-normal h-10 border border-(--input-border)"
-              onClick={() => profilePictureRef.current.click()}
+              onClick={() => hackerrankProfileScreenshotRef.current.click()}
             >
               <p>Upload Profile Picture</p>
               <FaUpload />
             </Button>
-            <Input onChange={e => setRegistrationData({...registrationData, profilePicture: e.target.files[0]})} id="hackerrankProfileScreenshot" name="hackerrankProfileScreenshot" ref={hackerrankProfileScreenshotRef} type="file" className="hidden" accept="image/*" />
+            <Input onChange={e => setRegistrationData({...registrationData, hackerrankProfileScreenshot: e.target.files[0]})} id="hackerrankProfileScreenshot" name="hackerrankProfileScreenshot" ref={hackerrankProfileScreenshotRef} type="file" className="hidden" accept="image/*" />
           </FieldWithError>
 
           <div className="items-center flex gap-2 h-full absolute -right-28">

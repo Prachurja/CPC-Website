@@ -23,9 +23,7 @@ async function cloudinaryUpload(req, res, next) {
     // multer.array()
     if (Array.isArray(req.files)) {
       const results = await Promise.all(
-        req.files.map((file) =>
-          uploadFile(file.buffer, file.mimetype)
-        )
+        req.files.map((file) => uploadFile(file.buffer, file.mimetype))
       );
 
       if (req.files.length > 0) {
@@ -43,11 +41,9 @@ async function cloudinaryUpload(req, res, next) {
 
     // multer.fields()
     if (req.files && typeof req.files === "object") {
-      for (const [fieldName, files] of Object.entries(req.files)) {
+      for (const [fieldname, files] of Object.entries(req.files)) {
         const results = await Promise.all(
-          files.map((file) =>
-            uploadFile(file.buffer, file.mimetype)
-          )
+          files.map((file) => uploadFile(file.buffer))
         );
 
         const uploadedFiles = results.map((result) => ({
@@ -56,7 +52,7 @@ async function cloudinaryUpload(req, res, next) {
           format: result.format,
         }));
 
-        req.uploadedFiles[fieldName] =
+        req.uploadedFiles[fieldname] =
           uploadedFiles.length === 1
             ? uploadedFiles[0]
             : uploadedFiles;

@@ -6,6 +6,7 @@ import authRouter from "./routers/auth.router.js";
 import errorHandler from "./middleware/errorHandler.middleware.js";
 
 import cors from 'cors';
+import cookieParser from "cookie-parser";
 
 dotenv.config();
 
@@ -30,6 +31,8 @@ const connectDB = async () => {
     process.exit(1);
   }
 };
+
+app.use(cookieParser())
 
 app.use("/auth", authRouter);
 
