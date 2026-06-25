@@ -16,10 +16,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Spinner } from "./ui/spinner";
+import { api } from "@/utils/api";
+import { showToast } from "@/utils/showToast";
 
 
 export default function Navbar() {
-  const { user } = useAuth();
+  const { user, setUser, loading } = useAuth();
 
   const isMentorOrSupervisor = user?.role === "mentor" || user?.role === "supervisor";
   const isSupervisor = user?.role === "supervisor";
@@ -56,7 +59,7 @@ export default function Navbar() {
 
       {/* Auth */}
       <div className="flex gap-3">
-        {!user ? (
+        {loading ? <Spinner /> : (!user ? (
           <>
             <Button size="sm" asChild>
               <Link to="/login">Log in</Link>
@@ -70,7 +73,7 @@ export default function Navbar() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full">
                   <Avatar>
-                    <AvatarImage src={user?.profilePicture?.url ? user.profilePictureurl : defaultPfp} />
+                    <AvatarImage src={user?.profilePicture.url ? user.profilePicture.url : defaultPfp} />
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
@@ -81,10 +84,23 @@ export default function Navbar() {
                   <DropdownMenuItem>Hackerrank details</DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>Logout</DropdownMenuItem>
+                <DropdownMenuItem onClick={async () => {
+                  async function logout() {
+                    const res = await api("/auth/logout", {
+                      method: "POST"
+                    })
+
+                    const resBody = await res.json()
+                    showToast(resBody, res.status)
+
+                    setUser(null)
+                  }
+
+                  logout()
+                }}>Logout</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-        )}
+        ))}
       </div>
     </nav>
   );

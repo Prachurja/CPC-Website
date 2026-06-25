@@ -7,25 +7,32 @@ const AuthContext = createContext(null)
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
 
-  useEffect(async () => {
-    const res = await api("/auth/me", {
-      method: "GET",
-    })
+  useEffect(() => {
+    async function fetchUser() {
+      const res = await api("/auth/me", {
+        method: "GET"
+      })
 
-    const resBody = await res.json()
+      const resBody = await res.json()
 
-    if(res.status === 200) {
-      setUser(resBody.data.user)
+      if(res.status === 200) {
+        setUser(resBody.data.user)
+      }
+
+      else if(res.status !== 401) {
+        showToast(resBody, res.status)
+      }
+
+      setLoading(false)
     }
 
-    else {
-      showToast(resBody, res.status)
-    }
+    fetchUser()
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, setUser }}>
+    <AuthContext.Provider value={{ user, setUser, loading }}>
       {children}
     </AuthContext.Provider>
   )

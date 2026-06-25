@@ -10,38 +10,42 @@ import Signup from "./pages/Signup";
 import Tutorials from "./pages/Tutorials";
 
 import { useAuth } from "./context/AuthContext";
+import { Toaster } from "sonner";
 
 function App() {
   const { user } = useAuth();
 
   return (
-    <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Navigate to="/tutorials" replace />} />
+    <>
+      <Toaster />
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Navigate to="/tutorials" replace />} />
 
-        {/* Public routes */}
-        <Route path="/about" element={<About />} />
-        <Route path="/tutorials" element={<Tutorials />} />
-        <Route path="/leaderboard" element={<Leaderboard />} />
+          {/* Public routes */}
+          <Route path="/about" element={<About />} />
+          <Route path="/tutorials" element={<Tutorials />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
 
-        {/* Login / Signup */}
-        <Route
-          path="/login"
-          element={user ? <Navigate to="/tutorials" replace /> : <Login />}
-        />
-        <Route
-          path="/signup"
-          element={user ? <Navigate to="/tutorials" replace /> : <Signup />}
-        />
+          {/* Login / Signup */}
+          <Route
+            path="/login"
+            element={user ? <Navigate to="/tutorials" replace /> : <Login />}
+          />
+          <Route
+            path="/signup"
+            element={user ? <Navigate to="/tutorials" replace /> : <Signup />}
+          />
 
-        {/* Protected route */}
-        <Route
-          path="/my-account"
-          element={user ? <MyAccount /> : <Navigate to="/login" replace />}
-        />
-      </Routes>
-    </BrowserRouter>
+          {/* Protected route */}
+          <Route
+            path="/my-account"
+            element={user ? <MyAccount /> : <Navigate to="/login" replace />}
+          />
+        </Routes>
+      </BrowserRouter>
+    </>
   );
 }
 
