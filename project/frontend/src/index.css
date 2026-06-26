@@ -69,7 +69,7 @@
     --input-background: #FFFFFF;
     --input-foreground: #256A4C;
     --input-border: #256A4C;
-    --input-border-error: rgb(255, 122, 122);
+    --input-border-error: rgb(255, 72, 72);
     
     --ring: #A3D8C7;
     --ring-error: rgb(255, 148, 148);

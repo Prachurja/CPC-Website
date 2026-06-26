@@ -17,15 +17,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Spinner } from "./ui/spinner";
-import { api } from "@/utils/api";
-import { showToast } from "@/utils/showToast";
+import api from "@/utils/api";
 
 
 export default function Navbar() {
-  const { user, setUser, loading } = useAuth();
+  const { user, setUser, authLoading } = useAuth();
 
-  const isMentorOrSupervisor = user?.role === "mentor" || user?.role === "supervisor";
-  const isSupervisor = user?.role === "supervisor";
+  const isModeratorOrAdmin = user?.role === "moderator" || user?.role === "admin";
+  const isAdmin = user?.role === "admin";
 
   return (
     <nav className="w-full flex items-center justify-between p-3 bg-sidebar text-background">
@@ -40,14 +39,14 @@ export default function Navbar() {
         <Link to="/tutorials" className="text-shadow-lg hover:underline">Tutorials</Link>
         <Link to="/leaderboard" className="text-shadow-lg hover:underline">Leaderboard</Link>
         <Link to="/about" className="text-shadow-lg hover:underline">About</Link>
-        {isMentorOrSupervisor && (
+        {isModeratorOrAdmin && (
           <DropdownMenu>
             <DropdownMenuTrigger>Admin Options ▾</DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuItem asChild>
                 <Link to="/admin-options/assignments">Assignments</Link>
               </DropdownMenuItem>
-              {isSupervisor && (
+              {isAdmin && (
                 <DropdownMenuItem asChild>
                   <Link to="/admin-options/verify-accounts">Verify Accounts</Link>
                 </DropdownMenuItem>
@@ -59,7 +58,7 @@ export default function Navbar() {
 
       {/* Auth */}
       <div className="flex gap-3">
-        {loading ? <Spinner /> : (!user ? (
+        {authLoading ? <Spinner /> : (!user ? (
           <>
             <Button size="sm" asChild>
               <Link to="/login">Log in</Link>
@@ -73,7 +72,7 @@ export default function Navbar() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full">
                   <Avatar>
-                    <AvatarImage src={user?.profilePicture.url ? user.profilePicture.url : defaultPfp} />
+                    <AvatarImage src={user?.profilePicture?.url ? user.profilePicture.url : defaultPfp} />
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
@@ -86,13 +85,7 @@ export default function Navbar() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={async () => {
                   async function logout() {
-                    const res = await api("/auth/logout", {
-                      method: "POST"
-                    })
-
-                    const resBody = await res.json()
-                    showToast(resBody, res.status)
-
+                    const res = await api.post("/auth/logout")
                     setUser(null)
                   }
 

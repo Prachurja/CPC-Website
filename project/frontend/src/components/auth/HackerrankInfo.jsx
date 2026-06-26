@@ -9,6 +9,11 @@ import FieldWithError from "../utils/FieldWithError";
 const HackerrankInfo = ({registrationData, setRegistrationData, registrationDataErrors, setRegistrationDataErrors, onPrev, onNext}) => {
   const hackerrankProfileScreenshotRef = useRef(null)
 
+  const handleChange = (field, value) => {
+      setRegistrationData({ ...registrationData, [field]: value });
+      setRegistrationDataErrors({})
+  };
+
   return (
     <div className="flex px-60 py-12 justify-between">
       <div className="flex flex-col gap-12">
@@ -20,9 +25,9 @@ const HackerrankInfo = ({registrationData, setRegistrationData, registrationData
           </div>
         </div>
 
-        <div className="flex gap-3 flex-col relative">
+        <div className="flex gap-3 flex-col relative overflow-visible">
           <FieldWithError fieldName="mainHackerrankUsername" errorsObject={registrationDataErrors}>
-            <Input value={registrationData.mainHackerrankUsername} onChange={e => setRegistrationData({...registrationData, mainHackerrankUsername: e.target.value})} id="mainHackerrankUsername" name="mainHackerrankUsername" type="text" placeholder="Hackerrank username" />
+            <Input value={registrationData.mainHackerrankUsername} onChange={e => handleChange("mainHackerrankUsername", e.target.value)} id="mainHackerrankUsername" name="mainHackerrankUsername" type="text" placeholder="Hackerrank username" />
           </FieldWithError>
           
           <FieldWithError fieldName="hackerrankProfileScreenshot" errorsObject={registrationDataErrors}>
@@ -34,12 +39,12 @@ const HackerrankInfo = ({registrationData, setRegistrationData, registrationData
               <p>Upload Profile Picture</p>
               <FaUpload />
             </Button>
-            <Input onChange={e => setRegistrationData({...registrationData, hackerrankProfileScreenshot: e.target.files[0]})} id="hackerrankProfileScreenshot" name="hackerrankProfileScreenshot" ref={hackerrankProfileScreenshotRef} type="file" className="hidden" accept="image/*" />
+            <Input onChange={e => handleChange("hackerrankProfileScreenshot", e.target.files[0])} id="hackerrankProfileScreenshot" name="hackerrankProfileScreenshot" ref={hackerrankProfileScreenshotRef} type="file" className="hidden" accept="image/*" />
           </FieldWithError>
 
-          <div className="items-center flex gap-2 h-full absolute -right-28">
+          <div className={`items-center flex gap-2 h-full absolute -right-28 ${registrationDataErrors.mainHackerrankUsername ? "text-(--input-border-error)" : ""}`}>
             <p className="text-8xl pb-4 font-extralight">{"}"}</p>
-            <p className="text-sm italic">(optional)</p>
+            <p className="text-sm italic w-10">{registrationDataErrors.mainHackerrankUsername ? "(if you wanna provide it, provide both things)" : "(optional)"}</p>
           </div>
         </div>
         

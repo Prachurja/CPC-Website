@@ -8,9 +8,14 @@ import Login from "./pages/Login";
 import MyAccount from "./pages/MyAccount";
 import Signup from "./pages/Signup";
 import Tutorials from "./pages/Tutorials";
+import Assignments from "./pages/Assignments";
+import VerifyAccounts from "./pages/VerifyAccounts";
 
 import { useAuth } from "./context/AuthContext";
 import { Toaster } from "sonner";
+import RequireAuth from "./components/guards/RequireAuth";
+import RequireModerator from "./components/guards/RequireModerator";
+import RequireAdmin from "./components/guards/RequireAdmin";
 
 function App() {
   const { user } = useAuth();
@@ -41,7 +46,17 @@ function App() {
           {/* Protected route */}
           <Route
             path="/my-account"
-            element={user ? <MyAccount /> : <Navigate to="/login" replace />}
+            element={<RequireAuth><MyAccount /></RequireAuth>}
+          />
+
+          {/* Admin routes */}
+          <Route
+            path="/admin-options/assignments"
+            element={<RequireModerator><Assignments /></RequireModerator>}
+          />
+          <Route
+            path="/admin-options/verify-accounts"
+            element={<RequireAdmin><VerifyAccounts /></RequireAdmin>}
           />
         </Routes>
       </BrowserRouter>

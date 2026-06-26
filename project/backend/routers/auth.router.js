@@ -7,9 +7,9 @@ import {
   logout
 } from "../controllers/auth.controller.js";
 
-import multerUpload from "../middleware/multerUpload.middleware.js";
-import cloudinaryUpload from "../middleware/cloudinaryUpload.middleware.js";
-import requireAuth from "../middleware/requireAuth.middleware.js";
+import multerUpload from "../middleware/upload/multerUpload.middleware.js";
+import cloudinaryUpload from "../middleware/upload/cloudinaryUpload.middleware.js";
+import requireAuth from "../middleware/guards/requireAuth.middleware.js";
 
 const router = express.Router();
 

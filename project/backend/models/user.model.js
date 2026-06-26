@@ -102,9 +102,18 @@ const userSchema = new mongoose.Schema(
           },
         },
 
-        verified: {
-          type: Boolean,
-          default: false,
+        verification: {
+          type: {
+            status: {
+              type: String,
+              enum: ["accepted", "pending", "rejected"],
+              default: "neutral"
+            },
+
+            message: {
+              type: String
+            }
+          }
         },
       },
       default: null,
@@ -129,7 +138,7 @@ const userSchema = new mongoose.Schema(
 
     role: {
       type: String,
-      enum: ["student", "mentor", "supervisor"],
+      enum: ["student", "moderator", "admin"],
       default: "student",
     },
 
@@ -138,16 +147,24 @@ const userSchema = new mongoose.Schema(
       default: 0,
     },
 
-    emailVerified: {
+    isEmailVerified: {
       type: Boolean,
       default: false,
     },
 
-    accountVerificationStatus: {
-      type: String,
-      enum: ["accepted", "neutral", "rejected"],
-      default: "neutral",
-    },
+    accountVerification: {
+      type: {
+        status: {
+          type: String,
+          enum: ["accepted", "pending", "rejected"],
+          default: "neutral"
+        },
+
+        message: {
+          type: String
+        }
+      }
+    }
   },
   {
     timestamps: {

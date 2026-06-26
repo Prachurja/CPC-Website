@@ -24,7 +24,7 @@ const Toaster = ({
         error: (
           <OctagonXIcon className="size-4" />
         ),
-        loading: (
+        authLoading: (
           <Loader2Icon className="size-4 animate-spin" />
         ),
       }}

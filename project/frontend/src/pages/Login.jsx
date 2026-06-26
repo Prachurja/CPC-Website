@@ -1,9 +1,8 @@
 import { useState } from "react";
-import SessionInfo from "../components/auth/SessionInfo";
 import { showToast } from "@/utils/showToast";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-import { api } from "@/utils/api";
+import api from "@/utils/api";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import logo from "@/assets/logo.svg";
@@ -23,18 +22,9 @@ const Login = () => {
 
   function onClick() {
     async function login() {
-      const res = await api("/auth/login", {
-        method: "POST",
-        body: registrationData
-      })
-
-      const resBody = await res.json()
-      showToast(resBody, res.status)
-
-      if(resBody?.success) {
-        setUser(resBody.data.user)
-        navigate("/tutorials")
-      }
+      const res = await api.post("/auth/login", registrationData)
+      setUser(res.data.user)
+      navigate("/tutorials")
     }
 
     login()
@@ -71,9 +61,9 @@ const Login = () => {
       </div>
       <div className="flex flex-col gap-7 items-center mt-5">
         <img src={logo} alt="logo" className="w-96" />
-        <p className="font-semibold w-80">
+        <p className="font-semibold w-90 flex flex-col gap-1 items-center">
           <span>Did you know?</span>
-          <span>SBS CPC was first established in 2023 with Hossain Mostofa Jayed as the club president</span>
+          <span className="text-center">SBS CPC was first established in 2023 with Hossain Mostofa Jayed as the club president</span>
         </p>
       </div>
     </div>

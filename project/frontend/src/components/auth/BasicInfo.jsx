@@ -17,6 +17,15 @@ import FieldWithError from "../utils/FieldWithError";
 const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErrors, setRegistrationDataErrors, onNext }) => {
   const profilePictureRef = useRef(null);
 
+  const handleChange = (field, value) => {
+      setRegistrationData({ ...registrationData, [field]: value });
+
+      if (registrationDataErrors[field]) {
+          const { [field]: _, ...rest } = registrationDataErrors;
+          setRegistrationDataErrors(rest);
+      }
+  };
+
   const currentYear = new Date().getFullYear();
   const years = Array.from(
     { length: currentYear + 6 - 1900 + 1 },
@@ -66,11 +75,11 @@ const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErro
 
         <div className="flex flex-col gap-3">
           <FieldWithError fieldName="fullName" errorsObject={registrationDataErrors}>
-            <Input value={registrationData.fullName} onChange={e => setRegistrationData({...registrationData, fullName: e.target.value})} id="fullName" name="fullName" type="text" placeholder="Full name (permanent, you can't change this later)" />
+            <Input value={registrationData.fullName} onChange={e => handleChange("fullName", e.target.value)} id="fullName" name="fullName" type="text" placeholder="Full name" />
           </FieldWithError>
 
           <FieldWithError fieldName="graduationYear" errorsObject={registrationDataErrors}>
-            <Select value={registrationData.graduationYear} onValueChange={value => setRegistrationData({...registrationData, graduationYear: value})}>
+            <Select value={registrationData.graduationYear} onValueChange={value => handleChange("graduationYear", value)}>
               <SelectTrigger>
                 <SelectValue placeholder="Graduation year" />
               </SelectTrigger>
@@ -88,7 +97,7 @@ const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErro
           </FieldWithError>
 
           <FieldWithError fieldName="joinedSession" errorsObject={registrationDataErrors}>
-            <Select value={registrationData.joinedSession} onValueChange={value => setRegistrationData({...registrationData, joinedSession: value})}>
+            <Select value={registrationData.joinedSession} onValueChange={value => handleChange("joinedSession", value)}>
               <SelectTrigger>
                 <SelectValue placeholder="Joined session" />
               </SelectTrigger>
@@ -105,11 +114,11 @@ const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErro
           </FieldWithError>
 
           <FieldWithError fieldName="email" errorsObject={registrationDataErrors}>
-            <Input value={registrationData.email} onChange={e => setRegistrationData({...registrationData, email: e.target.value})} id="email" name="email" type="text" placeholder="Email" />
+            <Input value={registrationData.email} onChange={e => handleChange("email", e.target.value)} id="email" name="email" type="text" placeholder="Email" />
           </FieldWithError>
 
           <FieldWithError fieldName="password" errorsObject={registrationDataErrors}>
-            <Input value={registrationData.password} onChange={e => setRegistrationData({...registrationData, password: e.target.value})} id="password" name="password" type="text" placeholder="Password" />
+            <Input value={registrationData.password} onChange={e => handleChange("password", e.target.value)} id="password" name="password" type="text" placeholder="Password" />
           </FieldWithError>
 
           <FieldWithError fieldName="profilePicture" errorsObject={registrationDataErrors}>
@@ -121,7 +130,7 @@ const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErro
               <p>Upload Profile Picture</p>
               <FaUpload />
             </Button>
-            <Input onChange={e => setRegistrationData({...registrationData, profilePicture: e.target.files[0]})} id="profilePicture" name="profilePicture" ref={profilePictureRef} type="file" className="hidden" accept="image/*" />
+            <Input onChange={e => handleChange("profilePicture", e.target.files[0])} id="profilePicture" name="profilePicture" ref={profilePictureRef} type="file" className="hidden" accept="image/*" />
           </FieldWithError>
         </div>
 

@@ -1,8 +1,7 @@
 import { toast } from "sonner";
 
-export const showToast = (response, status) => {
-  const message = response?.message;
-  const messages = Array.isArray(message) ? message : message ? [message] : null;
+export const showToast = ({data, status}) => {
+  const messages = Array.isArray(data.message) ? data.message : data.message ? [data.message] : null;
 
 
   if (status >= 200 && status < 300) {
@@ -16,3 +15,5 @@ export const showToast = (response, status) => {
     (messages ?? [fallback]).forEach(msg => toast.error(msg));
   }
 };
+
+export default showToast

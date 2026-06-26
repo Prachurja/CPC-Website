@@ -74,7 +74,7 @@ export const signup = async (req, res, next) => {
     return res.status(201).json({
       success: true,
       message: "Account created successfully",
-      data: {user}
+      user
     });
   } catch (error) {
     next(error)
@@ -89,62 +89,79 @@ export const login = async (req, res, next) => {
       temporary,
     } = req.body;
 
+    const message = []
+
     if (!email || !password  || temporary === undefined) {
-      return res.status(400).json({
-        success: false,
-        message: "Email and password and temporary are required",
-      });
+      message.push("Email, password and temporary are required")
     }
 
-    const user = await User.findOne({
-      email: email.toLowerCase(),
-    }).select("+password");
+    if (email) {
+      const user = await User.findOne({
+        email: email.toLowerCase(),
+      }).select("+password");
 
-    if (!user) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid email or password",
-      });
+      if (!user) {
+        message.push("Invalid email or password");
+      }
+
+      else if (password) {
+        const passwordMatches =
+          await user.comparePassword(password);
+
+        if (!passwordMatches) {
+          message.push("Invalid email or password");
+        }
+
+        else {
+          const token = generateToken(
+            user._id,
+            Boolean(temporary)
+          );
+
+          res.cookie('token', token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: 'strict',
+            maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days in ms
+          });
+
+          return res.status(200).json({
+            success: true,
+            message: "Login successful",
+            user
+          });
+        }
+      }
     }
 
-    const passwordMatches =
-      await user.comparePassword(password);
-
-    if (!passwordMatches) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid email or password",
-      });
-    }
-
-    const token = generateToken(
-      user._id,
-      Boolean(temporary)
-    );
-
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'strict',
-      maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days in ms
-    });
-
-    return res.status(200).json({
-      success: true,
-      message: "Login successful",
-      data: {user}
+    return res.status(400).json({
+      success: false,
+      message
     });
   } catch (error) {
     next(error)
   }
 };
 
-export const me = async (req, res) => {
-  const user = await User.findById(req.userId);
-  return res.json({ success: true, data: {user} });
+export const me = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.userId);
+    return res.json({ success: true, user });
+  }
+
+  catch(error) {
+    next(error)
+  }
+
 };
 
-export const logout = async (req, res) => {
-  res.clearCookie("token")
-  return res.json({ success: true, message: "You've been successfully logged out" })
+export const logout = async (req, res, next) => {
+  try {
+    res.clearCookie("token")
+    return res.json({ success: true, message: "You've been successfully logged out" })
+  }
+
+  catch(error) {
+    next(error)
+  }
 }

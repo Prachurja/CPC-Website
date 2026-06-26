@@ -1,9 +1,26 @@
-// utils/api.js
-const BASE_URL = import.meta.env.VITE_API_URL;
+import axios from 'axios';
+import showToast from './showToast';
 
-export const api = (path, options = {}) => {
-  return fetch(`${BASE_URL}${path}`, {
-    credentials: "include",
-    ...options,
-  });
-};
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL,
+  withCredentials: true
+});
+
+api.interceptors.response.use(
+  (res) => {
+    if (!res.config?.skipToast && !res.config?.skipSuccessToast) {
+      showToast(res)
+    }
+    
+    return res
+  },
+  (err) => {
+    if (err.config?.skipToast && !res.config?.skipFailureToast) {
+      return Promise.reject(err)
+    }
+    
+    showToast(err.response)
+  }
+)
+
+export default api;
