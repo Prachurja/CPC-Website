@@ -22,7 +22,9 @@ export const AuthProvider = ({ children }) => {
         }
       }
 
-      setAuthLoading(false)
+      finally {
+        setAuthLoading(false)
+      }
     }
 
     fetchUser()

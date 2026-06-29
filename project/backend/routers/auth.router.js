@@ -7,22 +7,23 @@ import {
   logout
 } from "../controllers/auth.controller.js";
 
-import multerUpload from "../middleware/upload/multerUpload.middleware.js";
+import handleMulterUpload from "../middleware/upload/handleMulterUpload.middleware.js";
 import cloudinaryUpload from "../middleware/upload/cloudinaryUpload.middleware.js";
 import requireAuth from "../middleware/guards/requireAuth.middleware.js";
+import FileType from "../models/fileType.model.js";
 
 const router = express.Router();
 
 router.post(
   "/signup",
-  multerUpload.fields([
+  handleMulterUpload([
     {
-      name: "profilePicture",
-      maxCount: 1,
+      fieldName: "profilePicture",
+      resolveFileType: async (req) => await FileType.findOne({ name: "image" }),
     },
     {
-      name: "hackerrankProfileScreenshot",
-      maxCount: 1,
+      fieldName: "hackerrankProfileScreenshot",
+      resolveFileType: async (req) => await FileType.findOne({ name: "image" }),
     },
   ]),
   cloudinaryUpload,

@@ -1,11 +1,11 @@
 import express from "express";
-import { getUnverifiedAccounts, getUnverifiedHackerranks } from "../controllers/users.controller.js";
-import { requireAuth } from "../middleware/guards/requireAuth.js";
-import { requireAdmin } from "../middleware/guards/requireAdmin.js";
+import { getUsersAdmin, updateUsersMembership } from "../controllers/users.controller.js";
+import requireAuth from "../middleware/guards/requireAuth.middleware.js";
+import requireAdmin from "../middleware/guards/requireAdmin.middleware.js";
 
 const router = express.Router();
 
-router.get("/unverified-accounts", requireAuth, requireAdmin, getUnverifiedAccounts);
-router.get("/unverified-hackerranks", requireAuth, requireAdmin, getUnverifiedHackerranks);
+router.get("/admin", requireAuth, requireAdmin, getUsersAdmin);
+router.patch("/updateUsersMembership", requireAuth, requireAdmin, updateUsersMembership);
 
 export default router;

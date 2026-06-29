@@ -1,8 +1,6 @@
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
-import logo from "@/assets/logo.svg";
-import { FaUpload } from "react-icons/fa";
-import { useRef } from "react";
+import logo from "@/assets/logo.png";
 
 import {
   Select,
@@ -13,10 +11,11 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import FieldWithError from "../utils/FieldWithError";
+import getClassLabel from "@/utils/getClassLabel";
+
+import FileUploadField from "../utils/FileUploadField";
 
 const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErrors, setRegistrationDataErrors, onNext }) => {
-  const profilePictureRef = useRef(null);
-
   const handleChange = (field, value) => {
       setRegistrationData({ ...registrationData, [field]: value });
 
@@ -32,25 +31,12 @@ const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErro
     (_, i) => currentYear + 6 - i
   );
 
-  const getClassLabel = (year) => {
-    const now = new Date();
-    const currentYear = now.getFullYear();
-    const isAugustOrLater = now.getMonth() >= 7;
-
-    const effectiveYear = isAugustOrLater ? currentYear + 1 : currentYear;
-    const diff = year - effectiveYear;
-
-    if (diff === 0) return "Class 12";
-    if (diff >= 1 && diff <= 6) return `Class ${12 - diff}`;
-    return "Graduated";
-  };
-
   const getSessions = () => {
     const now = new Date();
     const currentYear = now.getFullYear();
     const isAugustOrLater = now.getMonth() >= 7;
 
-    const endYear = isAugustOrLater ? currentYear + 2 : currentYear + 1;
+    const endYear = isAugustOrLater ? currentYear + 1 : currentYear;
     const sessions = [];
 
     for (let start = 2023; start < endYear; start++) {
@@ -121,19 +107,8 @@ const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErro
             <Input value={registrationData.password} onChange={e => handleChange("password", e.target.value)} id="password" name="password" type="text" placeholder="Password" />
           </FieldWithError>
 
-          <FieldWithError fieldName="profilePicture" errorsObject={registrationDataErrors}>
-            <Button
-              type="button"
-              className="gap-5 font-normal h-10 border border-(--input-border)"
-              onClick={() => profilePictureRef.current.click()}
-            >
-              <p>Upload Profile Picture</p>
-              <FaUpload />
-            </Button>
-            <Input onChange={e => handleChange("profilePicture", e.target.files[0])} id="profilePicture" name="profilePicture" ref={profilePictureRef} type="file" className="hidden" accept="image/*" />
-          </FieldWithError>
+          <FileUploadField fieldName="profilePicture" fieldNameLabel="Profile Picture" errorsObject={registrationDataErrors} dataObject={registrationData} setDataObject={setRegistrationData} handleChange={handleChange} fileTypes="images/*" />
         </div>
-
         <div className="flex justify-center">
           <Button size="lg" type="button" onClick={onNext}>Next</Button>
         </div>
@@ -147,6 +122,6 @@ const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErro
       </div>
     </div>
   );
-};
+}
 
 export default BasicInfo;

@@ -5,9 +5,11 @@ import { useAuth } from "@/context/AuthContext";
 import api from "@/utils/api";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
-import logo from "@/assets/logo.svg";
+import logo from "@/assets/logo.png";
 import FieldWithError from "@/components/utils/FieldWithError";
 import SchoolOrHomeToggle from "@/components/auth/SchoolOrHomeToggle";
+import SubmitButton from "@/components/utils/SubmitButton";
+import callWithLoading from "@/utils/callWithLoading";
 
 const Login = () => {
   const [registrationData, setRegistrationData] = useState({
@@ -20,10 +22,15 @@ const Login = () => {
   const navigate = useNavigate()
   const { setUser } = useAuth()
 
+  const [loginLoading, setLoginLoading] = useState(false)
+
   function onClick() {
     async function login() {
-      const res = await api.post("/auth/login", registrationData)
-      setUser(res.data.user)
+      await callWithLoading(async () => {
+        const res = await api.post("/auth/login", registrationData)
+        setUser(res.data.user)
+      }, setLoginLoading)
+
       navigate("/tutorials")
     }
 
@@ -56,7 +63,7 @@ const Login = () => {
         </div>
 
         <div className="flex justify-center">
-          <Button size="lg" type="button" onClick={onClick}>Submit</Button>
+          <SubmitButton size="lg" type="button" loading={loginLoading} onClick={onClick}>Submit</SubmitButton>
         </div>
       </div>
       <div className="flex flex-col gap-7 items-center mt-5">

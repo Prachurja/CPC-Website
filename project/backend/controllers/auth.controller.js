@@ -1,6 +1,5 @@
 import User from "../models/user.model.js";
 import generateToken from "../utils/generateToken.utils.js";
-import bcrypt from "bcrypt";
 
 export const signup = async (req, res, next) => {
   try {
@@ -55,8 +54,6 @@ export const signup = async (req, res, next) => {
 
     const user = new User(userData);
     await user.validate()
-
-    user.password = await bcrypt.hash(password,10);
     await user.save({ validateBeforeSave: false })
 
     const token = generateToken(

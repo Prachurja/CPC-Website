@@ -1,10 +1,11 @@
 import { useState } from "react";
-import BasicInfo from "../components/auth/BasicInfo";
-import HackerrankInfo from "../components/auth/HackerrankInfo";
-import SessionInfo from "../components/auth/SessionInfo";
+import BasicInfo from "@/components/auth/BasicInfo";
+import HackerrankInfo from "@/components/auth/HackerrankInfo";
+import SessionInfo from "@/components/auth/SessionInfo";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import api from "@/utils/api";
+import callWithLoading from "@/utils/callWithLoading";
 
 const Signup = () => {
   const [page, setPage] = useState(1);
@@ -23,6 +24,8 @@ const Signup = () => {
 
   const navigate = useNavigate()
   const { setUser } = useAuth()
+
+  const [signupLoading, setSignupLoading] = useState(false)
 
   return (
     <>
@@ -85,15 +88,18 @@ const Signup = () => {
 
         setPage(3);
       }} />}
-      {page === 3 && <SessionInfo registrationData={registrationData} setRegistrationData={setRegistrationData} onPrev={() => setPage(2)} onSubmit={async () => {
+      {page === 3 && <SessionInfo signupLoading={signupLoading} registrationData={registrationData} setRegistrationData={setRegistrationData} onPrev={() => setPage(2)} onSubmit={async () => {
         const formData = new FormData()
 
         Object.entries(registrationData).forEach(([key, value]) => {
           formData.append(key, value)
         })
         
-        const res = await api.post("/auth/signup", formData)
-        setUser(res.data.user)
+        await callWithLoading(async () => {
+          const res = await api.post("/auth/signup", formData)
+          setUser(res.data.user)
+        }, setSignupLoading)
+        
         navigate("/tutorials")
       }} />}
     </>

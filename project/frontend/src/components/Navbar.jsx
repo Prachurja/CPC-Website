@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-import logo from "@/assets/logo.svg";
+import logo from "@/assets/logo.png";
 import { Button } from "@/components/ui/button";
 import defaultPfp from "@/assets/default-pfp.jpg"
 

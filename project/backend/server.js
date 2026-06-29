@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 
 import authRouter from "./routers/auth.router.js";
+import usersRouter from "./routers/users.router.js";
 import errorHandler from "./middleware/errorHandler.middleware.js";
 
 import cors from 'cors';
@@ -12,6 +13,8 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+import levelStatusSeed from "./seed/levelStatus.seed.js";
+import fileTypeSeed from "./seed/fileType.seed.js";
 
 app.use(cors({
   origin: 'http://localhost:5173', // your Vite frontend URL
@@ -22,7 +25,7 @@ app.use(cors({
 
 app.use(express.json());
 
-const connectDB = async () => {
+const connectDb = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
     console.log("MongoDB connected");
@@ -35,11 +38,14 @@ const connectDB = async () => {
 app.use(cookieParser())
 
 app.use("/auth", authRouter);
+app.use("/users", usersRouter);
 
 app.use(errorHandler);
 
 const startServer = async () => {
-  await connectDB();
+  await connectDb();
+  await levelStatusSeed();
+  await fileTypeSeed();
 
   app.listen(PORT, () => {
     console.log(`Listening at http://localhost:${PORT}`);

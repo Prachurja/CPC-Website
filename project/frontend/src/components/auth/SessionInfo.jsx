@@ -1,8 +1,9 @@
 import { Button } from "../ui/button";
-import logo from "@/assets/logo.svg";
+import logo from "@/assets/logo.png";
 import SchoolOrHomeToggle from "./SchoolOrHomeToggle";
+import SubmitButton from "../utils/SubmitButton";
 
-const SessionInfo = ({registrationData, setRegistrationData, onPrev, onSubmit}) => {
+const SessionInfo = ({registrationData, setRegistrationData, onPrev, onSubmit, signupLoading}) => {
   return (
     <div className="flex px-60 py-12 justify-between">
       <div className="flex flex-col gap-12">
@@ -20,7 +21,7 @@ const SessionInfo = ({registrationData, setRegistrationData, onPrev, onSubmit}) 
 
         <div className="flex gap-2 justify-center">
           <Button size="lg" onClick={onPrev}>Prev</Button>
-          <Button size="lg" onClick={onSubmit}>Submit</Button>
+          <SubmitButton size="lg" onClick={onSubmit} loading={signupLoading}>Submit</SubmitButton>
         </div>
       </div>
 

@@ -15,7 +15,7 @@ api.interceptors.response.use(
     return res
   },
   (err) => {
-    if (err.config?.skipToast && !res.config?.skipFailureToast) {
+    if (err.config?.skipToast || err.config?.skipFailureToast) {
       return Promise.reject(err)
     }
     

@@ -1,14 +1,13 @@
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
-import logo from "@/assets/logo.svg";
+import logo from "@/assets/logo.png";
 import { FaUpload } from "react-icons/fa";
 import { useRef } from "react";
 import { FaArrowDown } from "react-icons/fa6";
 import FieldWithError from "../utils/FieldWithError";
+import FileUploadField from "../utils/FileUploadField";
 
 const HackerrankInfo = ({registrationData, setRegistrationData, registrationDataErrors, setRegistrationDataErrors, onPrev, onNext}) => {
-  const hackerrankProfileScreenshotRef = useRef(null)
-
   const handleChange = (field, value) => {
       setRegistrationData({ ...registrationData, [field]: value });
       setRegistrationDataErrors({})
@@ -30,17 +29,7 @@ const HackerrankInfo = ({registrationData, setRegistrationData, registrationData
             <Input value={registrationData.mainHackerrankUsername} onChange={e => handleChange("mainHackerrankUsername", e.target.value)} id="mainHackerrankUsername" name="mainHackerrankUsername" type="text" placeholder="Hackerrank username" />
           </FieldWithError>
           
-          <FieldWithError fieldName="hackerrankProfileScreenshot" errorsObject={registrationDataErrors}>
-            <Button
-              type="button"
-              className="gap-5 font-normal h-10 border border-(--input-border)"
-              onClick={() => hackerrankProfileScreenshotRef.current.click()}
-            >
-              <p>Upload Profile Picture</p>
-              <FaUpload />
-            </Button>
-            <Input onChange={e => handleChange("hackerrankProfileScreenshot", e.target.files[0])} id="hackerrankProfileScreenshot" name="hackerrankProfileScreenshot" ref={hackerrankProfileScreenshotRef} type="file" className="hidden" accept="image/*" />
-          </FieldWithError>
+          <FileUploadField fieldName="hackerrankProfileScreenshot" fieldNameLabel="Hackerrank Profile Screenshot" errorsObject={registrationDataErrors} dataObject={registrationData} setDataObject={setRegistrationData} handleChange={handleChange} fileTypes="images/*" />
 
           <div className={`items-center flex gap-2 h-full absolute -right-28 ${registrationDataErrors.mainHackerrankUsername ? "text-(--input-border-error)" : ""}`}>
             <p className="text-8xl pb-4 font-extralight">{"}"}</p>

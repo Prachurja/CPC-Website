@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
+import FileType from "./fileType.model.js";
 
 const userSchema = new mongoose.Schema(
   {
@@ -18,20 +19,13 @@ const userSchema = new mongoose.Schema(
 
     profilePicture: {
       type: {
-        url: {
-          type: String,
-        },
-
-        publicId: {
-          type: String,
-        },
-
-        format: {
-          type: String,
-          
-        },
-      },
-      default: null
+        url: String,
+        publicId: String,
+        fileType: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "FileType"
+        }
+      }
     },
 
     joinedSession: {
@@ -77,7 +71,7 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: [true, "You have to provide your password"],
-      selected: false,
+      select: false,
       minLength: [8, "Password must be at least 8 characters long"]
     },
 
@@ -89,43 +83,21 @@ const userSchema = new mongoose.Schema(
         },
 
         screenshot: {
-          url: {
-            type: String,
-          },
-
-          publicId: {
-            type: String,
-          },
-
-          format: {
-            type: String,
-          },
-        },
-
-        verification: {
-          type: {
-            status: {
-              type: String,
-              enum: ["accepted", "pending", "rejected"],
-              default: "neutral"
-            },
-
-            message: {
-              type: String
-            }
+          url: String,
+          publicId: String,
+          fileType: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "FileType"
           }
-        },
+        }
       },
-      default: null,
       validate: [
         {
           validator: function (value) {
             if (!value) return true;
 
             const hasUsername = Boolean(value.username);
-            const hasScreenshot = Boolean(
-              value.screenshot?.url
-            );
+            const hasScreenshot = Boolean(value.screenshot?.url);
 
             return hasUsername === hasScreenshot;
           },
@@ -147,22 +119,18 @@ const userSchema = new mongoose.Schema(
       default: 0,
     },
 
-    isEmailVerified: {
-      type: Boolean,
-      default: false,
-    },
-
-    accountVerification: {
-      type: {
-        status: {
-          type: String,
-          enum: ["accepted", "pending", "rejected"],
-          default: "neutral"
-        },
-
-        message: {
-          type: String
-        }
+    verification: {
+      email: {
+        status: { type: String, enum: ["accepted", "pending", "rejected"], default: "pending" },
+        message: String
+      },
+      hackerrank: {
+        status: { type: String, enum: ["accepted", "pending", "rejected"], default: "pending" },
+        message: String
+      },
+      account: {
+        status: { type: String, enum: ["accepted", "pending", "rejected"], default: "pending" },
+        message: String
       }
     }
   },
@@ -173,14 +141,28 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-userSchema.methods.comparePassword = async function (
-  candidatePassword
-) {
-  return await bcrypt.compare(
-    candidatePassword,
-    this.password
-  );
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
+  this.password = await bcrypt.hash(this.password, 10);
+});
+
+userSchema.methods.comparePassword = async function (candidatePassword) {
+  return await bcrypt.compare(candidatePassword, this.password);
 };
+
+userSchema.pre("save", async function () {
+  if (this.isNew) {
+    const imageFileType = await FileType.findOne({ name: "image" });
+
+    if (imageFileType) {
+      this.profilePicture = {...this?.profilePicture, fileType: imageFileType._id};
+      this.hackerrankProfile = {
+        ...this.hackerrankProfile,
+        screenshot: { ...this.hackerrankProfile?.screenshot, fileType: imageFileType._id }
+      };
+    }
+  }
+});
 
 const User = mongoose.model("User", userSchema);
 
