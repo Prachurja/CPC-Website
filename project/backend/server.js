@@ -4,17 +4,23 @@ import dotenv from "dotenv";
 
 import authRouter from "./routers/auth.router.js";
 import usersRouter from "./routers/users.router.js";
+import levelsRouter from "./routers/levels.router.js"
+import tutorialsRouter from "./routers/tutorials.router.js";
+import fileTypesRouter from "./routers/fileTypes.router.js";
+import tagsRouter from "./routers/tags.router.js"
 import errorHandler from "./middleware/errorHandler.middleware.js";
 
 import cors from 'cors';
 import cookieParser from "cookie-parser";
 
+import levelStatusSeed from "./seeds/levelStatus.seed.js";
+import fileTypeSeed from "./seeds/fileType.seed.js";
+import tutorialTypeSeed from "./seeds/tutorialType.seed.js";
+
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-import levelStatusSeed from "./seed/levelStatus.seed.js";
-import fileTypeSeed from "./seed/fileType.seed.js";
 
 app.use(cors({
   origin: 'http://localhost:5173', // your Vite frontend URL
@@ -39,13 +45,18 @@ app.use(cookieParser())
 
 app.use("/auth", authRouter);
 app.use("/users", usersRouter);
+app.use("/levels", levelsRouter);
+app.use("/tutorials", tutorialsRouter);
+app.use("/file-types", fileTypesRouter)
+app.use("/tags", tagsRouter)
 
 app.use(errorHandler);
 
 const startServer = async () => {
   await connectDb();
-  await levelStatusSeed();
   await fileTypeSeed();
+  await levelStatusSeed();
+  await tutorialTypeSeed();
 
   app.listen(PORT, () => {
     console.log(`Listening at http://localhost:${PORT}`);

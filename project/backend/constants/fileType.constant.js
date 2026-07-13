@@ -1,18 +1,29 @@
 export const INITIAL_FILETYPES = [
   {
-    name: "image",
     displayName: "Image",
-    formats: ['jpg', 'jpeg', 'png', 'webp']
+    systemName: "image",
+    submissionDescription: "",
+    formats: [".jpg", ".jpeg", ".png", ".webp"]
   },
   {
-    name: "video",
     displayName: "Video",
-    formats: ['mp4', 'mov', 'webm']
+    systemName: "video",
+    formats: [".mp4", ".mov", ".webm"]
   },
   {
-    name: "youtubeUrl",
     displayName: "Youtube URL",
+    systemName: "youtubeUrl",
     formats: [],
     submissionExcluded: true
+  },
+  {
+    displayName: "Python",
+    systemName: "python",
+    formats: [".py"]
+  },
+  {
+    displayName: "Scratch",
+    systemName: "scratch",
+    formats: [".sb3"]
   }
-]
+];

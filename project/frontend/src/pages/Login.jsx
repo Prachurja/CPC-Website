@@ -10,6 +10,7 @@ import FieldWithError from "@/components/utils/FieldWithError";
 import SchoolOrHomeToggle from "@/components/auth/SchoolOrHomeToggle";
 import SubmitButton from "@/components/utils/SubmitButton";
 import callWithLoading from "@/utils/callWithLoading";
+import { Spinner } from "@/components/ui/spinner";
 
 const Login = () => {
   const [registrationData, setRegistrationData] = useState({
@@ -18,24 +19,7 @@ const Login = () => {
     temporary: true
   })
   const [registrationDataErrors, setRegistrationDataErrors] = useState({})
-
-  const navigate = useNavigate()
   const { setUser } = useAuth()
-
-  const [loginLoading, setLoginLoading] = useState(false)
-
-  function onClick() {
-    async function login() {
-      await callWithLoading(async () => {
-        const res = await api.post("/auth/login", registrationData)
-        setUser(res.data.user)
-      }, setLoginLoading)
-
-      navigate("/tutorials")
-    }
-
-    login()
-  }
 
   return (
     <div className="flex px-60 py-12 justify-between">
@@ -63,7 +47,10 @@ const Login = () => {
         </div>
 
         <div className="flex justify-center">
-          <SubmitButton size="lg" type="button" loading={loginLoading} onClick={onClick}>Submit</SubmitButton>
+          <SubmitButton size="lg" type="button" onClick={async () => {
+            const res = await api.post("/auth/login", registrationData)
+            setUser(res.data.user)
+          }} navigateTo="/tutorials">Submit</SubmitButton>
         </div>
       </div>
       <div className="flex flex-col gap-7 items-center mt-5">

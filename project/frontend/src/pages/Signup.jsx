@@ -95,13 +95,9 @@ const Signup = () => {
           formData.append(key, value)
         })
         
-        await callWithLoading(async () => {
-          const res = await api.post("/auth/signup", formData)
-          setUser(res.data.user)
-        }, setSignupLoading)
-        
-        navigate("/tutorials")
-      }} />}
+        const res = await api.post("/auth/sign-up", formData)
+        setUser(res.data.user)
+      }} navigateTo={"/tutorials"} />}
     </>
   );
 };

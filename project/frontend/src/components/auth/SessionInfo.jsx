@@ -1,7 +1,7 @@
 import { Button } from "../ui/button";
 import logo from "@/assets/logo.png";
 import SchoolOrHomeToggle from "./SchoolOrHomeToggle";
-import SubmitButton from "../utils/SubmitButton";
+import SubmitButton from "@/components/utils/SubmitButton";
 
 const SessionInfo = ({registrationData, setRegistrationData, onPrev, onSubmit, signupLoading}) => {
   return (
@@ -21,7 +21,7 @@ const SessionInfo = ({registrationData, setRegistrationData, onPrev, onSubmit, s
 
         <div className="flex gap-2 justify-center">
           <Button size="lg" onClick={onPrev}>Prev</Button>
-          <SubmitButton size="lg" onClick={onSubmit} loading={signupLoading}>Submit</SubmitButton>
+          <SubmitButton size="lg" onClick={onSubmit} navigateTo={"/tutorials"}>Submit</SubmitButton>
         </div>
       </div>
 

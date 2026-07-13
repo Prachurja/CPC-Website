@@ -22,7 +22,7 @@ export const UserTable = ({ page, usersLoading, setUsersLoading, setPageCount, r
 
     useEffect(() => {
         callWithLoading(async () => {
-            const allUsers = (await api.get("/users/admin", { skipSuccessToast: true })).data.users
+            const allUsers = (await api.get("/users/membership", { skipSuccessToast: true })).data.users
             setUsers(allUsers)
             setPageCount(Math.ceil(allUsers.length / rowsPerPage))
         }, setUsersLoading)
@@ -31,8 +31,6 @@ export const UserTable = ({ page, usersLoading, setUsersLoading, setPageCount, r
     const handleChange = (index, value) => {
         setUsers(users.map((user, i) => i == index ? value : user))
     }
-
-    const [updatingMembership, setUpdatingMembership] = useState(false)
 
     return (
         <>
@@ -60,7 +58,7 @@ export const UserTable = ({ page, usersLoading, setUsersLoading, setPageCount, r
                                     <TableCell>{users[i].email}</TableCell>
                                     <TableCell>
                                         <ToggleGroupControl
-                                            items={{ verified: "Verified", pending: "Pending", rejected: "Rejected" }}
+                                            items={{ accepted: "Accepted", pending: "Pending", rejected: "Rejected" }}
                                             value={users[i].verification.email.status}
                                             disabled
                                         />
@@ -74,7 +72,7 @@ export const UserTable = ({ page, usersLoading, setUsersLoading, setPageCount, r
                                     </TableCell>
                                     <TableCell>
                                         <ToggleGroupControl
-                                            items={{ verified: "Verified", pending: "Pending", rejected: "Rejected" }}
+                                            items={{ accepted: "Accepted", pending: "Pending", rejected: "Rejected" }}
                                             value={users[i].verification.account.status}
                                             onValueChange={(val) => handleChange(i, {...users[i], verification: {
                                                 ...users[i].verification,
@@ -103,11 +101,7 @@ export const UserTable = ({ page, usersLoading, setUsersLoading, setPageCount, r
                     </TableBody>
                 </Table>
             </ScrollArea>
-            <SubmitButton onClick={() => {
-                callWithLoading(async () => {
-                    await api.patch("/users/updateUsersMembership", {users})
-                }, setUpdatingMembership)
-            }} loading={updatingMembership}>Save Changes</SubmitButton>
+            <SubmitButton onClick={() => api.patch("/users/membership", {users})}>Save Changes</SubmitButton>
             </>
             }
         </>

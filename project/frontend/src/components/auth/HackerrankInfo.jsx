@@ -5,7 +5,7 @@ import { FaUpload } from "react-icons/fa";
 import { useRef } from "react";
 import { FaArrowDown } from "react-icons/fa6";
 import FieldWithError from "../utils/FieldWithError";
-import FileUploadField from "../utils/FileUploadField";
+import FileUploadWithError from "../utils/FileUploadWithError";
 
 const HackerrankInfo = ({registrationData, setRegistrationData, registrationDataErrors, setRegistrationDataErrors, onPrev, onNext}) => {
   const handleChange = (field, value) => {
@@ -29,7 +29,7 @@ const HackerrankInfo = ({registrationData, setRegistrationData, registrationData
             <Input value={registrationData.mainHackerrankUsername} onChange={e => handleChange("mainHackerrankUsername", e.target.value)} id="mainHackerrankUsername" name="mainHackerrankUsername" type="text" placeholder="Hackerrank username" />
           </FieldWithError>
           
-          <FileUploadField fieldName="hackerrankProfileScreenshot" fieldNameLabel="Hackerrank Profile Screenshot" errorsObject={registrationDataErrors} dataObject={registrationData} setDataObject={setRegistrationData} handleChange={handleChange} fileTypes="images/*" />
+          <FileUploadWithError fieldName="hackerrankProfileScreenshot" fieldNameLabel="Hackerrank Profile Screenshot" errorsObject={registrationDataErrors} dataObject={registrationData} setDataObject={setRegistrationData} handleChange={handleChange} fileTypes="images/*" />
 
           <div className={`items-center flex gap-2 h-full absolute -right-28 ${registrationDataErrors.mainHackerrankUsername ? "text-(--input-border-error)" : ""}`}>
             <p className="text-8xl pb-4 font-extralight">{"}"}</p>

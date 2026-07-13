@@ -1,7 +1,7 @@
 import User from "../models/user.model.js";
 import generateToken from "../utils/generateToken.utils.js";
 
-export const signup = async (req, res, next) => {
+export const signUp = async (req, res, next) => {
   try {
     const {
       fullName,

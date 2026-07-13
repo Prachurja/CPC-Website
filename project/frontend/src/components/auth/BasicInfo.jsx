@@ -13,7 +13,7 @@ import {
 import FieldWithError from "../utils/FieldWithError";
 import getClassLabel from "@/utils/getClassLabel";
 
-import FileUploadField from "../utils/FileUploadField";
+import FileUploadWithError from "../utils/FileUploadWithError";
 
 const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErrors, setRegistrationDataErrors, onNext }) => {
   const handleChange = (field, value) => {
@@ -107,7 +107,7 @@ const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErro
             <Input value={registrationData.password} onChange={e => handleChange("password", e.target.value)} id="password" name="password" type="text" placeholder="Password" />
           </FieldWithError>
 
-          <FileUploadField fieldName="profilePicture" fieldNameLabel="Profile Picture" errorsObject={registrationDataErrors} dataObject={registrationData} setDataObject={setRegistrationData} handleChange={handleChange} fileTypes="images/*" />
+          <FileUploadWithError fieldName="profilePicture" fieldNameLabel="Profile Picture" errorsObject={registrationDataErrors} dataObject={registrationData} setDataObject={setRegistrationData} handleChange={handleChange} fileTypes="images/*" />
         </div>
         <div className="flex justify-center">
           <Button size="lg" type="button" onClick={onNext}>Next</Button>

@@ -3,11 +3,6 @@ import LevelStatus from "./levelStatus.model.js";
 
 const levelSchema = new mongoose.Schema({
   name: String,
-  status: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "LevelStatus",
-    required: true,
-  },
   thumbnail: {
     url: String,
     publicId: String,
@@ -28,13 +23,6 @@ const levelSchema = new mongoose.Schema({
     ref: "User",
     required: true,
   },
-});
-
-levelSchema.pre("save", async function (next) {
-  const pendingStatus = await LevelStatus.findOne({ name: "pending" });
-  this.status = pendingStatus._id;
-
-  next();
 });
 
 const Level = mongoose.model("Level", levelSchema);

@@ -1,0 +1,1 @@
+export const DEFAULT_COLORS = ["#534AB7", "#1D9E75", "#D85A30", "#D4537E", "#378ADD", "#BA7517"]

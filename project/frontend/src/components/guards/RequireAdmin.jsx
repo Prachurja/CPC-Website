@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
-import { Spinner } from "../ui/spinner";
+import { Spinner } from "@/components/ui/spinner"
 
 function RequireAdmin({ children }) {
   const { user, authLoading } = useAuth();

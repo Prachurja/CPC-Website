@@ -39,7 +39,7 @@ function App() {
             element={user ? <Navigate to="/tutorials" replace /> : <Login />}
           />
           <Route
-            path="/signup"
+            path="/sign-up"
             element={user ? <Navigate to="/tutorials" replace /> : <Signup />}
           />
 
@@ -51,11 +51,11 @@ function App() {
 
           {/* Admin routes */}
           <Route
-            path="/admin-options/assignments"
+            path="/membership-options/assignments"
             element={<RequireModerator><Assignments /></RequireModerator>}
           />
           <Route
-            path="/admin-options/verify-accounts"
+            path="/membership-options/verify-accounts"
             element={<RequireAdmin><VerifyAccounts /></RequireAdmin>}
           />
         </Routes>

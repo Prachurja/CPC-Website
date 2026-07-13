@@ -44,11 +44,11 @@ export default function Navbar() {
             <DropdownMenuTrigger>Admin Options ▾</DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuItem asChild>
-                <Link to="/admin-options/assignments">Assignments</Link>
+                <Link to="/membership-options/assignments">Assignments</Link>
               </DropdownMenuItem>
               {isAdmin && (
                 <DropdownMenuItem asChild>
-                  <Link to="/admin-options/verify-accounts">Verify Accounts</Link>
+                  <Link to="/membership-options/verify-accounts">Verify Accounts</Link>
                 </DropdownMenuItem>
               )}
             </DropdownMenuContent>
@@ -64,7 +64,7 @@ export default function Navbar() {
               <Link to="/login">Log in</Link>
             </Button>
             <Button size="sm" asChild>
-              <Link to="/signup">Sign up</Link>
+              <Link to="/sign-up">Sign up</Link>
             </Button>
           </>
         ) : (
@@ -83,7 +83,7 @@ export default function Navbar() {
                   <DropdownMenuItem>Hackerrank details</DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={async () => {
+                <DropdownMenuItem variant="destructive" onClick={async () => {
                   async function logout() {
                     const res = await api.post("/auth/logout")
                     setUser(null)

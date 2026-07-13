@@ -2,15 +2,25 @@ import mongoose from "mongoose";
 
 const fileTypeSchema = new mongoose.Schema(
   {
-    name: {
+    displayName: {
       type: String,
-      required: true,
-      unique: [true, "A fileType already exists with this name"]
+      required: [true, "Display name has to be provided"],
+      unique: true,
+      trim: true,
+      minLength: [1, "Display name cannot be left empty"]
     },
-    displayName: String,
+    systemName: String,
     formats: {
       type: [String],
-      required: true,
+      validate: {
+        validator: function (arr) {
+          return arr.every(f => /^(\.[a-z0-9]+)+$/i.test(f));
+        },
+        message: props => {
+          const invalid = props.value.filter(f => !/^(\.[a-z0-9]+)+$/i.test(f));
+          return `${invalid.join(", ")} ${invalid.length > 1 ? "are" : "is"} not valid format(s)`;
+        }
+      }
     },
     submissionExcluded: {
         type: Boolean,
@@ -21,6 +31,7 @@ const fileTypeSchema = new mongoose.Schema(
       format: String,
       url: String,
     },
+    description: String
   },
   { timestamps: true }
 );

@@ -6,13 +6,14 @@ import { FaFile } from "react-icons/fa";
 import FieldWithError from "./FieldWithError";
 import { RxCrossCircled } from "react-icons/rx";
 
-const FileUploadField = ({ fieldName, fieldNameLabel, errorsObject, dataObject, setDataObject, handleChange, fileTypes }) => {
+const FileUploadWithError = ({ fieldName, fieldNameLabel, errorsObject, dataObject, setDataObject, handleChange, fileTypes }) => {
   const fileRef = useRef(null);
   const [fileUploaded, setFileUploaded] = useState(false);
 
   return (
     <FieldWithError fieldName={fieldName} errorsObject={errorsObject} className="relative flex justify-center">
       <Button
+        variant={errorsObject[fieldName] ? "destructive" : "default"}
         type="button"
         className="gap-3 font-normal h-10 border border-(--input-border)"
         onClick={() => fileRef.current.click()}
@@ -41,9 +42,9 @@ const FileUploadField = ({ fieldName, fieldNameLabel, errorsObject, dataObject, 
         className="hidden"
         accept={fileTypes}
       />
-      {fileUploaded && <Button variant="ghost" onClick={() => {setFileUploaded(false); setDataObject(prev => {const {profilePicture, ...rest} = prev; return rest})}} className="rounded-full w-min! h-min! px-0! flex-none absolute self-end mr-3"><RxCrossCircled /></Button>}
+      {fileUploaded && <Button variant="ghost" onClick={() => {setFileUploaded(false); setDataObject(prev => {const {profilePicture, ...rest} = prev; return rest})}} className="absolute w-5! h-5! p-0! right-3"><RxCrossCircled className="size-5" /></Button>}
     </FieldWithError>
   );
 };
 
-export default FileUploadField;
+export default FileUploadWithError;

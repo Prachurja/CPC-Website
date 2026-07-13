@@ -20,11 +20,7 @@ const userSchema = new mongoose.Schema(
     profilePicture: {
       type: {
         url: String,
-        publicId: String,
-        fileType: {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: "FileType"
-        }
+        publicId: String
       }
     },
 
@@ -84,11 +80,7 @@ const userSchema = new mongoose.Schema(
 
         screenshot: {
           url: String,
-          publicId: String,
-          fileType: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "FileType"
-          }
+          publicId: String
         }
       },
       validate: [
@@ -121,18 +113,39 @@ const userSchema = new mongoose.Schema(
 
     verification: {
       email: {
-        status: { type: String, enum: ["accepted", "pending", "rejected"], default: "pending" },
-        message: String
+        status: {
+          type: String,
+          enum: {
+            values: ["accepted", "pending", "rejected"],
+            message: "Email verification status must be 'accepted', 'pending', or 'rejected'",
+          },
+          default: "pending",
+        },
+        message: String,
       },
       hackerrank: {
-        status: { type: String, enum: ["accepted", "pending", "rejected"], default: "pending" },
-        message: String
+        status: {
+          type: String,
+          enum: {
+            values: ["accepted", "pending", "rejected"],
+            message: "HackerRank verification status must be 'accepted', 'pending', or 'rejected'",
+          },
+          default: "pending",
+        },
+        message: String,
       },
       account: {
-        status: { type: String, enum: ["accepted", "pending", "rejected"], default: "pending" },
-        message: String
-      }
-    }
+        status: {
+          type: String,
+          enum: {
+            values: ["accepted", "pending", "rejected"],
+            message: "Account verification status must be 'accepted', 'pending', or 'rejected'",
+          },
+          default: "pending",
+        },
+        message: String,
+      },
+    },
   },
   {
     timestamps: {
@@ -149,20 +162,6 @@ userSchema.pre("save", async function () {
 userSchema.methods.comparePassword = async function (candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
-
-userSchema.pre("save", async function () {
-  if (this.isNew) {
-    const imageFileType = await FileType.findOne({ name: "image" });
-
-    if (imageFileType) {
-      this.profilePicture = {...this?.profilePicture, fileType: imageFileType._id};
-      this.hackerrankProfile = {
-        ...this.hackerrankProfile,
-        screenshot: { ...this.hackerrankProfile?.screenshot, fileType: imageFileType._id }
-      };
-    }
-  }
-});
 
 const User = mongoose.model("User", userSchema);
 

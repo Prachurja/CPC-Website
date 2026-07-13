@@ -1,7 +1,7 @@
 import express from "express";
 
 import {
-  signup,
+  signUp,
   login,
   me,
   logout
@@ -15,7 +15,7 @@ import FileType from "../models/fileType.model.js";
 const router = express.Router();
 
 router.post(
-  "/signup",
+  "/sign-up",
   handleMulterUpload([
     {
       fieldName: "profilePicture",
@@ -27,7 +27,7 @@ router.post(
     },
   ]),
   cloudinaryUpload,
-  signup
+  signUp
 );
 
 router.post(
