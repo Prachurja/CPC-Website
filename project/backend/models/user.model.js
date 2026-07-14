@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
-import FileType from "./fileType.model.js";
 
 const userSchema = new mongoose.Schema(
   {

@@ -1,0 +1,11 @@
+import "./tag.model.js";
+import "./user.model.js";
+import "./submissionRequirement.model.js";
+import "./levelSubmission.model.js";
+import "./tutorialProgress.model.js";
+import "./tutorial.model.js";
+import "./levelAttempt.model.js";
+import "./level.model.js";
+import "./levelStatus.model.js";
+import "./fileType.model.js";
+import "./tutorialType.model.js";

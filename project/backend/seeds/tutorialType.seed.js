@@ -1,4 +1,4 @@
-import FileType from "../models/fileType.model.js";
+import Tag from "../models/tag.model.js";
 import TutorialType from "../models/tutorialType.model.js";
 import { INITIAL_TUTORIALTYPES } from "../constants/tutorialType.constant.js";
 
@@ -6,7 +6,7 @@ async function tutorialTypeSeed() {
   for (const tutorialType of INITIAL_TUTORIALTYPES) {
     const fileTypes = await Promise.all(
       tutorialType.fileTypes.map(async (fileTypeName) => {
-        const fileType = await FileType.findOne({ systemName: fileTypeName });
+        const fileType = await Tag.findOne({ systemName: fileTypeName, __t: "FileType" });
 
         if (!fileType) {
           throw new Error(`FileType "${fileTypeName}" not found.`);

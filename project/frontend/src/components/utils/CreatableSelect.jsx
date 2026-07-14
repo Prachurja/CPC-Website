@@ -24,20 +24,38 @@ import {
 import { ChevronDownIcon } from "lucide-react";
 import { FaPen } from "react-icons/fa";
 import SubmitButton from "./SubmitButton";
+import { FieldGroup, FieldLegend, FieldSet, FieldLabel } from "../ui/field";
+import FieldWithError from "./FieldWithError";
+import { ScrollArea } from "../ui/scroll-area";
 
 
-export function CreatableSelect({ placeholder, extraFields, tags, onTagUpdate, onTagDelete, onTagCreate }) {
-  const [editingTags, setEditingTags] = useState([])
-  useEffect(() => setEditingTags([...tags]), [tags])
+export function CreatableSelect({ value, onChange, placeholder, extraFields, tags, onTagUpdate, onTagDelete, onTagCreate, multi = false }) {
+  const [editingTags, setEditingTags] = useState([...tags])
+  const [errorsObject, setErrorsObject] = useState({
+    create: {},
+    ...Object.fromEntries(tags.map((tag) => [tag._id, {}]))
+  })
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [openPopoverId, setOpenPopoverId] = useState(null);
-  const [selectedId, setSelectedId] = useState(null)
+  const [selectedIds, setSelectedIds] = useState(new Set())
 
   const originalNewTag = {displayName: "", color: DEFAULT_COLORS.length > 0 ? DEFAULT_COLORS[0] : undefined, ...Object.fromEntries(extraFields.map(({name, startingValue}) => [name, startingValue]))}
   const [newTag, setNewTag] = useState(originalNewTag)
 
-  const selectedTag = selectedId !== null ? tags.find((tag) => tag._id === selectedId) : null;
+  const selectedTags = tags.filter((tag) => selectedIds.has(tag._id));
+
+  const toggleSelected = (id) => {
+    let next;
+    if (!multi) {
+      next = selectedIds.has(id) && selectedIds.size === 1 ? new Set() : new Set([id]);
+    } else {
+      next = new Set(selectedIds);
+      next.has(id) ? next.delete(id) : next.add(id);
+    }
+    setSelectedIds(next);
+    return next;
+  };
 
   return (
     <DropdownMenu
@@ -45,7 +63,33 @@ export function CreatableSelect({ placeholder, extraFields, tags, onTagUpdate, o
       onOpenChange={setIsDropdownOpen}
     >
       <DropdownMenuTrigger asChild>
-        <Button className="focus:border-ring focus:ring-[3px] focus:ring-ring/50 text-(--selected-color) font-normal flex justify-between bg-background hover:bg-background border-(--selected-color) px-3 py-2" style={{"--selected-color": selectedTag ? "var(--input-foreground)" : "var(--muted-foreground)"}}>{selectedTag ? <div className="flex flex-row gap-3 items-center"><div className="rounded-full h-4 w-4 items-center bg-(--circle-background)" style={{"--circle-background": selectedTag.color}}></div>{selectedTag.displayName}</div> : placeholder}<ChevronDownIcon /></Button>
+        <Button
+          className="focus:border-ring focus:ring-[3px] focus:ring-ring/50 text-(--selected-color) font-normal flex justify-between bg-background hover:bg-background border-(--selected-color) px-3 py-2"
+          style={{
+            "--selected-color":
+              selectedTags.length > 0
+                ? "var(--input-foreground)"
+                : "var(--muted-foreground)",
+          }}
+        >
+          {selectedTags.length > 0 ? (
+            <div className="flex flex-row gap-3 items-center">
+              <div className="flex flex-row gap-1 items-center">
+                {selectedTags.map((tag) => (
+                  <div
+                    key={tag._id}
+                    className="rounded-full h-4 w-4 bg-(--circle-background)"
+                    style={{ "--circle-background": tag.color }}
+                  ></div>
+                ))}
+              </div>
+              <span className="max-w-60 overflow-clip">{selectedTags.map((tag) => tag.displayName).join(", ")}</span>
+            </div>
+          ) : (
+            placeholder
+          )}
+          <ChevronDownIcon />
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         sideOffset={-(9*4)}
@@ -56,6 +100,7 @@ export function CreatableSelect({ placeholder, extraFields, tags, onTagUpdate, o
           }
         }}
       >
+        <ScrollArea className="max-h-50">
         <DropdownMenuGroup className="flex flex-col gap-0.5 items-end">
           <Popover
             key={"create"}
@@ -76,43 +121,55 @@ export function CreatableSelect({ placeholder, extraFields, tags, onTagUpdate, o
               className="w-48 flex flex-col justify-start p-1"
               onFocusOutside={e => e.preventDefault()}
             >
-              <p className="">Customisation</p>
-              <p className="">Name</p>
-              <Input
-                value={newTag.displayName}
-                onChange={(e) =>
-                  setNewTag({ ...newTag, displayName: e.target.value })
-                }
-              />
-              <p className="">Color</p>
-              <RadioGroup
-                value={newTag.color}
-                onValueChange={(value) =>
-                  setNewTag({ ...newTag, color: value })
-                }
-                className="flex flex-row gap-3"
-              >
-                {DEFAULT_COLORS.map((color) => (
-                  <RadioGroupItem
-                    key={color}
-                    id={color}
-                    value={color}
-                    className="bg-(--circle-color) data-checked:bg-(--circle-color) border-none size-4"
-                    indicatorClassName="size-4 bg-(--circle-color) outline outline-offset-1 outline-(--circle-color)"
-                    style={{
-                      "--circle-color": color,
-                    }}
-                  />
-                ))}
-              </RadioGroup>
-              {extraFields && extraFields.map(({label, name, component}) => (
-                <>
-                  <p>{label}</p>
-                  {component(newTag[name], (val) => setNewTag({...newTag, [name]: val}))}
-                </>
-              ))}
+              <FieldSet>
+                <FieldLegend>Customisation</FieldLegend>
+                <FieldGroup>
+                  <FieldWithError fieldName="name" errorsObject={errorsObject["create"]}>
+                    <FieldLabel>Name</FieldLabel>
+                    <Input
+                      placeholder="Name"
+                      value={newTag.displayName}
+                      onChange={(e) =>
+                        setNewTag({ ...newTag, displayName: e.target.value })
+                      }
+                    />
+                  </FieldWithError>
+                  <FieldWithError fieldName="color" errorsObject={errorsObject["create"]}>
+                    <FieldLabel>Color</FieldLabel>
+                    <RadioGroup
+                      value={newTag.color}
+                      onValueChange={(value) =>
+                        setNewTag({ ...newTag, color: value })
+                      }
+                      className="flex flex-row gap-3"
+                    >
+                      {DEFAULT_COLORS.map((color) => (
+                        <RadioGroupItem
+                          key={color}
+                          id={color}
+                          value={color}
+                          className="bg-(--circle-color) data-checked:bg-(--circle-color) border-none size-4"
+                          indicatorClassName="size-4 bg-(--circle-color) outline outline-offset-1 outline-(--circle-color)"
+                          style={{
+                            "--circle-color": color,
+                          }}
+                        />
+                      ))}
+                    </RadioGroup>
+                  </FieldWithError>
+                  {extraFields && extraFields.map(({label, name, component}) => (
+                    <FieldWithError key={name} fieldName={name} errorsObject={errorsObject["create"]}>
+                      <FieldLabel>{label}</FieldLabel>
+                      {component(newTag[name], (val) => setNewTag({...newTag, [name]: val}))}
+                    </FieldWithError>
+                  ))}
+                </FieldGroup>
+              </FieldSet>
               <div className="flex gap-3">
-                <SubmitButton onClick={() => onTagCreate(newTag)}>Create</SubmitButton>
+                <SubmitButton onClick={() => onTagCreate(newTag, () => {
+                  setEditingTags([...editingTags, newTag])
+                  setErrorsObject({...errorsObject, [openPopoverId]: {}})
+                })}>Create</SubmitButton>
                 <Button onClick={() => setNewTag(originalNewTag)} variant="destructive">Clear</Button>
               </div>
             </PopoverContent>
@@ -133,8 +190,9 @@ export function CreatableSelect({ placeholder, extraFields, tags, onTagUpdate, o
                     data-selected={openPopoverId === tag._id}
                     className="w-full flex justify-between"
                     onClick={(e) => {
-                      setSelectedId(tag._id)
-                      setIsDropdownOpen(false)
+                      const next = toggleSelected(tag._id)
+                      onChange(multi ? next : [...next][0])
+                      if (!multi) setIsDropdownOpen(false)
                       e.preventDefault()
                     }}
                     disabled={isDropdownOpen && openPopoverId !== null && openPopoverId !== tag._id}
@@ -144,7 +202,7 @@ export function CreatableSelect({ placeholder, extraFields, tags, onTagUpdate, o
                         data-selected={openPopoverId === tag._id}
                         className="rounded-full w-4 h-4 bg-(--circle-background) border-2 border-(--circle-border)"
                         style={{
-                          "--circle-background": selectedId === tag._id ? tag.color : "var(--popover)",
+                          "--circle-background": selectedIds.has(tag._id) ? tag.color : "var(--popover)",
                           "--circle-border": tag.color
                         }}
                       ></div>
@@ -163,62 +221,83 @@ export function CreatableSelect({ placeholder, extraFields, tags, onTagUpdate, o
                   className="w-48 flex flex-col justify-start p-1"
                   onFocusOutside={e => e.preventDefault()}
                 >
-                  <p className="">Customisation</p>
-                  <p className="">Name</p>
-                  <Input
-                    value={editingTag.displayName}
-                    onChange={(e) =>
-                      setEditingTags(
-                        editingTags.map((existingTag) =>
-                          existingTag._id === tag._id ? { ...existingTag, displayName: e.target.value } : existingTag
-                        )
-                      )
-                    }
-                  />
-                  <p className="">Color</p>
-                  <RadioGroup
-                    value={editingTag.color}
-                    onValueChange={(value) =>
-                      setEditingTags(
-                        editingTags.map((existingTag) =>
-                          existingTag._id === tag._id
-                            ? { ...existingTag, color: value }
-                            : existingTag
-                        )
-                      )
-                    }
-                    className="flex flex-row gap-3"
-                  >
-                    {(DEFAULT_COLORS.includes(tags.find(tag => tag._id === openPopoverId)?.color) ? DEFAULT_COLORS: DEFAULT_COLORS.concat(tags.find(tag => tag._id === openPopoverId)?.color)).map((color) => (
-                      <RadioGroupItem
-                        key={color}
-                        id={color}
-                        value={color}
-                        className="bg-(--circle-color) data-checked:bg-(--circle-color) border-none size-4"
-                        indicatorClassName="size-4 bg-(--circle-color) outline outline-offset-1 outline-(--circle-color)"
-                        style={{
-                          "--circle-color": color,
-                        }}
-                      />
-                    ))}
-                  </RadioGroup>
-                  {extraFields && extraFields.map(({label, name, component}) => (
-                    <>
-                      <p>{label}</p>
-                      {component(editingTag[name], (val) => setEditingTags(editingTags.map((t) => t._id === tag._id ? {...t, [name]: val} : t)))}
-                    </>
-                  ))}
+                  <FieldSet>
+                    <FieldLegend>Customisation</FieldLegend>
+                    <FieldGroup>
+                      <FieldWithError fieldName="displayName" errorsObject={errorsObject[tag._id]}>
+                        <FieldLabel>Name</FieldLabel>
+                        <Input
+                          value={editingTag.displayName}
+                          onChange={(e) =>
+                            setEditingTags(
+                              editingTags.map((existingTag) =>
+                                existingTag._id === tag._id ? { ...existingTag, displayName: e.target.value } : existingTag
+                              )
+                            )
+                          }
+                        />
+                      </FieldWithError>
+                      <FieldWithError fieldName="color" errorsObject={errorsObject[tag._id]}>
+                        <FieldLabel>Color</FieldLabel>
+                        <RadioGroup
+                          value={editingTag.color}
+                          onValueChange={(value) =>
+                            setEditingTags(
+                              editingTags.map((existingTag) =>
+                                existingTag._id === tag._id
+                                  ? { ...existingTag, color: value }
+                                  : existingTag
+                              )
+                            )
+                          }
+                          className="flex flex-row gap-3"
+                        >
+                          {(DEFAULT_COLORS.includes(tags.find(tag => tag._id === openPopoverId)?.color) ? DEFAULT_COLORS: DEFAULT_COLORS.concat(tags.find(tag => tag._id === openPopoverId)?.color)).map((color) => (
+                            <RadioGroupItem
+                              key={color}
+                              id={color}
+                              value={color}
+                              className="bg-(--circle-color) data-checked:bg-(--circle-color) border-none size-4"
+                              indicatorClassName="size-4 bg-(--circle-color) outline outline-offset-1 outline-(--circle-color)"
+                              style={{
+                                "--circle-color": color,
+                              }}
+                            />
+                          ))}
+                        </RadioGroup>
+                      </FieldWithError>
+                      {extraFields && extraFields.map(({label, name, component}) => (
+                        <FieldWithError key={name} fieldName={name} errorsObject={errorsObject[tag._id]}>
+                          <FieldLabel>{label}</FieldLabel>
+                          {component(editingTag[name], (val) => setEditingTags(editingTags.map((t) => t._id === tag._id ? {...t, [name]: val} : t)))}
+                        </FieldWithError>
+                      ))}
+                    </FieldGroup>
+                  </FieldSet>
                   <div className="flex gap-3">
                     <SubmitButton onClick={() => onTagUpdate(editingTags.find((tag) => tag._id === openPopoverId))}>Update</SubmitButton>
-                    <SubmitButton variant="destructive">Clear</SubmitButton>
+                    <Button onClick={() => setEditingTags([...Array(tags.length).keys()].map((i) => tags[i]._id === openPopoverId ? tags[i] : editingTags[i]))} variant="destructive">Clear</Button>
                   </div>
-                  <Button onClick={() => onTagDelete(openPopoverId)} variant="destructive">Delete</Button>
+                  <Button onClick={() => onTagDelete(openPopoverId, () => {
+                    setOpenPopoverId(null)
+                    setEditingTags(editingTags.filter(tag => tag._id !== openPopoverId))
+                    setErrorsObject((prev) => {
+                      const { [openPopoverId]: _, ...rest } = prev;
+                      return rest;
+                    })
+                    setSelectedIds((prev) => {
+                      const next = new Set(prev);
+                      next.delete(openPopoverId);
+                      return next;
+                    })
+                  })} variant="destructive">Delete</Button>
                 </PopoverContent>
               </Popover>
             )
           })}
           </>
         </DropdownMenuGroup>
+        </ScrollArea>
       </DropdownMenuContent>
     </DropdownMenu>
   );

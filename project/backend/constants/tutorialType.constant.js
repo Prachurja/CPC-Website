@@ -13,13 +13,13 @@ export const INITIAL_TUTORIALTYPES = [
   {
     displayName: "Scratch",
     description: "",
-    color: "#F8B51E",
+    color: "#F97316",
     fileTypes: ["image", "scratch"]
   },
   {
     displayName: "Python",
     description: "",
-    color: "#F7D801",
+    color: "#3B82F6",
     fileTypes: ["image", "python"]
   }
 ]

@@ -14,7 +14,7 @@ const levelSchema = new mongoose.Schema({
     format: String,
     fileType: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "FileType"
+      ref: "Tag"
     },
   },
   submissionRequirements: [{ type: mongoose.Schema.Types.ObjectId, ref: "SubmissionRequirement" }],

@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const tutorialProgressSchema = new mongoose.Schema(
   {
@@ -58,7 +58,7 @@ const tutorialProgressSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model(
+export default mongoose.model(
   "TutorialProgress",
   tutorialProgressSchema
 );

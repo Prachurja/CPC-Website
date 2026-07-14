@@ -6,7 +6,7 @@ async function fileTypeSeed() {
     const existing = await FileType.findOne({ displayName: fileType.displayName });
 
     if (existing) {
-      await FileType.findByIdAndUpdate(existing._id, { formats: fileType.formats }, {runValidators: true, returnDocument: "after"});
+      await FileType.findByIdAndUpdate(existing._id, fileType, {runValidators: true, returnDocument: "after"});
     } else {
       await FileType.create(fileType);
     }

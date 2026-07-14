@@ -6,9 +6,9 @@ import authRouter from "./routers/auth.router.js";
 import usersRouter from "./routers/users.router.js";
 import levelsRouter from "./routers/levels.router.js"
 import tutorialsRouter from "./routers/tutorials.router.js";
-import fileTypesRouter from "./routers/fileTypes.router.js";
 import tagsRouter from "./routers/tags.router.js"
 import errorHandler from "./middleware/errorHandler.middleware.js";
+import "./models/index.js";
 
 import cors from 'cors';
 import cookieParser from "cookie-parser";
@@ -47,7 +47,6 @@ app.use("/auth", authRouter);
 app.use("/users", usersRouter);
 app.use("/levels", levelsRouter);
 app.use("/tutorials", tutorialsRouter);
-app.use("/file-types", fileTypesRouter)
 app.use("/tags", tagsRouter)
 
 app.use(errorHandler);

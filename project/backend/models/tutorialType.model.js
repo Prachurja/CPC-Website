@@ -10,7 +10,7 @@ const tutorialTypeSchema = new Schema(
       type: [
         {
           type: Schema.Types.ObjectId,
-          ref: "FileType",
+          ref: "Tag",
         },
       ]
     }

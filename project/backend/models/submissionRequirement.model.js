@@ -9,7 +9,7 @@ const submissionRequirementSchema = new mongoose.Schema(
     },
     fileType: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "FileType",
+      ref: "Tag",
       required: [true, "File type is required."],
     },
   },

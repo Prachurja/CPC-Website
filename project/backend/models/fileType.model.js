@@ -1,15 +1,8 @@
 import mongoose from "mongoose";
+import Tag from "./tag.model.js";
 
 const fileTypeSchema = new mongoose.Schema(
   {
-    displayName: {
-      type: String,
-      required: [true, "Display name has to be provided"],
-      unique: true,
-      trim: true,
-      minLength: [1, "Display name cannot be left empty"]
-    },
-    systemName: String,
     formats: {
       type: [String],
       validate: {
@@ -23,19 +16,15 @@ const fileTypeSchema = new mongoose.Schema(
       }
     },
     submissionExcluded: {
-        type: Boolean,
-        default: false
+      type: Boolean,
+      default: false
     },
-    icon: {
-      publicId: String,
-      format: String,
-      url: String,
-    },
-    description: String
+    submissionDescription: String,
+    contentDescription: String,
   },
   { timestamps: true }
 );
 
-const FileType = mongoose.model("FileType", fileTypeSchema);
+const FileType = Tag.discriminator("FileType", fileTypeSchema);
 
 export default FileType;
