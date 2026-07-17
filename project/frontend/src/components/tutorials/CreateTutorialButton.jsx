@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { FaCircle } from "react-icons/fa";
+import { useState, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import api from "@/utils/api";
+import SubmitButton from "@/components/utils/SubmitButton";
 import Loadable from "@/components/utils/Loadable";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -14,34 +14,16 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { FieldGroup } from "@/components/ui/field";
 
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 import { CreatableSelect } from "../utils/CreatableSelect";
 
 import FieldWithError from "@/components/utils/FieldWithError";
 import FileUploadWithError from "@/components/utils/FileUploadWithError";
 
-import { ScrollArea } from "../ui/scroll-area";
 import FileFormatPicker from "./FileFormatPicker";
 
 const CreateTutorialButton = () => {
@@ -49,13 +31,16 @@ const CreateTutorialButton = () => {
     name: "",
     description: "",
     thumbnail: null,
-    tutorialType: "",
+    tutorialType: undefined,
     fileTypes: [],
   });
   const [tutorialDataErrors, setTutorialDataErrors] = useState({});
 
   const [tutorialTypes, setTutorialTypes] = useState([]);
   const [fileTypes, setFileTypes] = useState([]);
+
+  const tutorialProgressRef = useRef(null);
+  const navigate = useNavigate();
 
   const loadTutorialTypes = async () => {
     setTutorialTypes((await api.get("/tags?type=TutorialType", { skipSuccessToast: true })).data.tags);
@@ -72,7 +57,8 @@ const CreateTutorialButton = () => {
     }));
 
     if (tutorialDataErrors[field]) {
-      const { [field]: _, ...rest } = tutorialDataErrors;
+      const rest = { ...tutorialDataErrors };
+      delete rest[field];
       setTutorialDataErrors(rest);
     }
   };
@@ -82,11 +68,23 @@ const CreateTutorialButton = () => {
       name: "",
       description: "",
       thumbnail: null,
-      tutorialType: "",
+      tutorialType: undefined,
       fileTypes: [],
     });
 
     setTutorialDataErrors({});
+  };
+
+  const handleCreate = async () => {
+    const formData = new FormData();
+    formData.append("name", tutorialData.name);
+    formData.append("description", tutorialData.description);
+    if (tutorialData.tutorialType) formData.append("tutorialType", tutorialData.tutorialType);
+    tutorialData.fileTypes.forEach((id) => formData.append("fileTypes", id));
+    if (tutorialData.thumbnail) formData.append("thumbnail", tutorialData.thumbnail);
+
+    const res = await api.post("/tutorials", formData);
+    tutorialProgressRef.current = res.data.tutorialProgress;
   };
 
   return (
@@ -130,8 +128,9 @@ const CreateTutorialButton = () => {
           <FieldWithError fieldName="tutorialType" errorsObject={tutorialDataErrors}>
             <Loadable loadData={loadTutorialTypes}>
               <CreatableSelect
+                value={tutorialData.tutorialType}
+                onChange={(v) => handleChange("tutorialType", v)}
                 tags={tutorialTypes}
-                setTags={setTutorialTypes}
                 placeholder={"Tutorial Types"}
                 extraFields={[{
                   label: "Description",
@@ -162,15 +161,15 @@ const CreateTutorialButton = () => {
                     setTutorialTypes([...tutorialTypes, res.data.tag])
                   }
                 }}
-                onTagSelect={() => {}}
               />
             </Loadable>
           </FieldWithError>
           <FieldWithError fieldName="fileTypes" errorsObject={tutorialDataErrors}>
             <Loadable loadData={loadFileTypes}>
               <CreatableSelect
+                value={tutorialData.fileTypes}
+                onChange={(v) => handleChange("fileTypes", v)}
                 tags={fileTypes}
-                setTags={setFileTypes}
                 placeholder={"File Types"}
                 multi={true}
                 extraFields={[{
@@ -202,7 +201,6 @@ const CreateTutorialButton = () => {
                     setFileTypes([...fileTypes, res.data.tag])
                   }
                 }}
-                onTagSelect={() => {}}
               />
             </Loadable>
           </FieldWithError>
@@ -213,9 +211,16 @@ const CreateTutorialButton = () => {
             Clear
           </Button>
 
-          <DialogClose asChild>
-            <Button type="button">Create</Button>
-          </DialogClose>
+          <SubmitButton
+            onClick={handleCreate}
+            navigate={() =>
+              navigate(
+                `/tutorials/${tutorialProgressRef.current.tutorial}/${tutorialProgressRef.current.currentView.mode}/levels`
+              )
+            }
+          >
+            Create
+          </SubmitButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

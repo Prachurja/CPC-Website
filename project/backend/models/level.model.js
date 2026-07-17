@@ -18,11 +18,6 @@ const levelSchema = new mongoose.Schema({
     },
   },
   submissionRequirements: [{ type: mongoose.Schema.Types.ObjectId, ref: "SubmissionRequirement" }],
-  createdBy: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true,
-  },
 });
 
 const Level = mongoose.model("Level", levelSchema);

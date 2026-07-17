@@ -1,8 +1,6 @@
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import logo from "@/assets/logo.png";
-import { FaUpload } from "react-icons/fa";
-import { useRef } from "react";
 import { FaArrowDown } from "react-icons/fa6";
 import FieldWithError from "../utils/FieldWithError";
 import FileUploadWithError from "../utils/FileUploadWithError";

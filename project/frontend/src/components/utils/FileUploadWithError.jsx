@@ -42,7 +42,7 @@ const FileUploadWithError = ({ fieldName, fieldNameLabel, errorsObject, dataObje
         className="hidden"
         accept={fileTypes}
       />
-      {fileUploaded && <Button variant="ghost" onClick={() => {setFileUploaded(false); setDataObject(prev => {const {profilePicture, ...rest} = prev; return rest})}} className="absolute w-5! h-5! p-0! right-3"><RxCrossCircled className="size-5" /></Button>}
+      {fileUploaded && <Button variant="ghost" onClick={() => {setFileUploaded(false); setDataObject(prev => {const rest = {...prev}; delete rest.profilePicture; return rest})}} className="absolute w-5! h-5! p-0! right-3"><RxCrossCircled className="size-5" /></Button>}
     </FieldWithError>
   );
 };

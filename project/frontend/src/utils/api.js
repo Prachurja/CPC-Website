@@ -20,6 +20,7 @@ api.interceptors.response.use(
     }
     
     showToast(err.response)
+    return Promise.reject(err)
   }
 )
 

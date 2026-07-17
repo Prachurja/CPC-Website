@@ -20,7 +20,8 @@ const BasicInfo = ({ registrationData, setRegistrationData, registrationDataErro
       setRegistrationData({ ...registrationData, [field]: value });
 
       if (registrationDataErrors[field]) {
-          const { [field]: _, ...rest } = registrationDataErrors;
+          const rest = { ...registrationDataErrors };
+          delete rest[field];
           setRegistrationDataErrors(rest);
       }
   };

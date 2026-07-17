@@ -14,6 +14,7 @@ const tutorialSchema = new Schema(
     description: {
       type: String,
       trim: true,
+      default: "",
     },
 
     thumbnail: {
@@ -27,6 +28,21 @@ const tutorialSchema = new Schema(
       required: [true, "Tutorial type is required"],
     },
 
+    fileTypes: {
+      type: [
+        {
+          type: Schema.Types.ObjectId,
+          ref: "Tag",
+        },
+      ],
+      required: [true, "File types are required"],
+      validate: {
+        validator: (v) => v.length >= 1,
+        message: "At least one file type is required",
+      },
+      default: [],
+    },
+
     levels: {
       type: [
         {
@@ -37,13 +53,23 @@ const tutorialSchema = new Schema(
       default: [],
     },
 
+    authors: {
+      type: [
+        {
+          type: Schema.Types.ObjectId,
+          ref: "User",
+        },
+      ],
+      default: [],
+    },
+
     visibility: {
       type: String,
       enum: {
-        values: ["public", "private", "unlisted"],
-        message: "Platform must be either 'public', 'private' or 'unlisted'",
+        values: ["public", "hidden"],
+        message: "Platform must be either 'public' or 'hidden'",
       },
-      default: "private"
+      default: "hidden"
     },
 
     classDate: Date

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/useAuth";
 import logo from "@/assets/logo.png";
 import { Button } from "@/components/ui/button";
 import defaultPfp from "@/assets/default-pfp.jpg"
@@ -85,7 +85,7 @@ export default function Navbar() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive" onClick={async () => {
                   async function logout() {
-                    const res = await api.post("/auth/logout")
+                    await api.post("/auth/logout")
                     setUser(null)
                   }
 

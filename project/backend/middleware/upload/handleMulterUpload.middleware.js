@@ -83,16 +83,18 @@ function handleMulterUpload(configs) {
         continue;
       }
 
-      // Type check
+      // Type check — hacky: match filename suffix against known formats
       const allowed = [...new Set(fileTypes.flatMap((ft) => ft.formats ?? []))];
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        const fileFormat = file.mimetype.split("/")[1];
+        const name = file.originalname.toLowerCase();
 
-        if (!allowed.includes(fileFormat)) {
+        const isAllowed = allowed.some((fmt) => name.endsWith(fmt));
+
+        if (!isAllowed) {
           const label = files.length === 1 ? fieldName : `${fieldName}[${i}]`;
           messages.push(
-            `${label} must be one of (${allowed.join(", ")}), but received: ${fileFormat}`
+            `${label} must be one of (${allowed.join(", ")}), but received: ${file.originalname}`
           );
         }
       }

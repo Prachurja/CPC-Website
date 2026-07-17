@@ -1,8 +1,12 @@
 async function callWithLoading(fn, setLoading) {
   setLoading(true);
   try {
-    return await fn();
-  } finally {
+    await fn()
+    return true
+  } catch {
+    return false
+  }
+  finally {
     setLoading(false);
   }
 }

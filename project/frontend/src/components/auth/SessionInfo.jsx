@@ -1,9 +1,12 @@
 import { Button } from "../ui/button";
+import { useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.png";
 import SchoolOrHomeToggle from "./SchoolOrHomeToggle";
 import SubmitButton from "@/components/utils/SubmitButton";
 
-const SessionInfo = ({registrationData, setRegistrationData, onPrev, onSubmit, signupLoading}) => {
+const SessionInfo = ({registrationData, setRegistrationData, onPrev, onSubmit}) => {
+  const navigate = useNavigate();
+
   return (
     <div className="flex px-60 py-12 justify-between">
       <div className="flex flex-col gap-12">
@@ -21,7 +24,7 @@ const SessionInfo = ({registrationData, setRegistrationData, onPrev, onSubmit, s
 
         <div className="flex gap-2 justify-center">
           <Button size="lg" onClick={onPrev}>Prev</Button>
-          <SubmitButton size="lg" onClick={onSubmit} navigateTo={"/tutorials"}>Submit</SubmitButton>
+          <SubmitButton size="lg" onClick={onSubmit} navigate={() => navigate("/tutorials")}>Submit</SubmitButton>
         </div>
       </div>
 

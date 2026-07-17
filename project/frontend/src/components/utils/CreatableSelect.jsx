@@ -1,14 +1,11 @@
 "use client";
 
-import * as React from "react";
 import { useState } from "react";
-import { FaCircle, FaChevronRight } from "react-icons/fa";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "../ui/input";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { useEffect } from "react";
 import { FaRegSquarePlus } from "react-icons/fa6";
 
 import { DEFAULT_COLORS } from "../../config/defaults.js"
@@ -38,23 +35,21 @@ export function CreatableSelect({ value, onChange, placeholder, extraFields, tag
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [openPopoverId, setOpenPopoverId] = useState(null);
-  const [selectedIds, setSelectedIds] = useState(new Set())
-
   const originalNewTag = {displayName: "", color: DEFAULT_COLORS.length > 0 ? DEFAULT_COLORS[0] : undefined, ...Object.fromEntries(extraFields.map(({name, startingValue}) => [name, startingValue]))}
   const [newTag, setNewTag] = useState(originalNewTag)
 
-  const selectedTags = tags.filter((tag) => selectedIds.has(tag._id));
+  // selection is derived entirely from `value` — no internal state
+  const selectedIds = multi ? (value ?? []) : (value ? [value] : []);
+
+  const selectedTags = tags.filter((tag) => selectedIds.includes(tag._id));
 
   const toggleSelected = (id) => {
-    let next;
     if (!multi) {
-      next = selectedIds.has(id) && selectedIds.size === 1 ? new Set() : new Set([id]);
+      onChange(value === id ? undefined : id);
     } else {
-      next = new Set(selectedIds);
-      next.has(id) ? next.delete(id) : next.add(id);
+      const list = value ?? [];
+      onChange(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
     }
-    setSelectedIds(next);
-    return next;
   };
 
   return (
@@ -190,8 +185,7 @@ export function CreatableSelect({ value, onChange, placeholder, extraFields, tag
                     data-selected={openPopoverId === tag._id}
                     className="w-full flex justify-between"
                     onClick={(e) => {
-                      const next = toggleSelected(tag._id)
-                      onChange(multi ? next : [...next][0])
+                      toggleSelected(tag._id)
                       if (!multi) setIsDropdownOpen(false)
                       e.preventDefault()
                     }}
@@ -202,7 +196,7 @@ export function CreatableSelect({ value, onChange, placeholder, extraFields, tag
                         data-selected={openPopoverId === tag._id}
                         className="rounded-full w-4 h-4 bg-(--circle-background) border-2 border-(--circle-border)"
                         style={{
-                          "--circle-background": selectedIds.has(tag._id) ? tag.color : "var(--popover)",
+                          "--circle-background": selectedIds.includes(tag._id) ? tag.color : "var(--popover)",
                           "--circle-border": tag.color
                         }}
                       ></div>
@@ -282,14 +276,13 @@ export function CreatableSelect({ value, onChange, placeholder, extraFields, tag
                     setOpenPopoverId(null)
                     setEditingTags(editingTags.filter(tag => tag._id !== openPopoverId))
                     setErrorsObject((prev) => {
-                      const { [openPopoverId]: _, ...rest } = prev;
+                      const rest = { ...prev };
+                      delete rest[openPopoverId];
                       return rest;
                     })
-                    setSelectedIds((prev) => {
-                      const next = new Set(prev);
-                      next.delete(openPopoverId);
-                      return next;
-                    })
+                    onChange(multi
+                      ? (value ?? []).filter((x) => x !== openPopoverId)
+                      : value === openPopoverId ? undefined : value)
                   })} variant="destructive">Delete</Button>
                 </PopoverContent>
               </Popover>

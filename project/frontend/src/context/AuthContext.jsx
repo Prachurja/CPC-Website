@@ -1,9 +1,8 @@
 import { showToast } from "@/utils/showToast"
-import { createContext, useContext, useState } from "react"
+import { useState } from "react"
 import api from "@/utils/api"
 import { useEffect } from "react"
-
-const AuthContext = createContext(null)
+import { AuthContext } from "./useAuth"
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
@@ -36,5 +35,3 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   )
 }
-
-export const useAuth = () => useContext(AuthContext)

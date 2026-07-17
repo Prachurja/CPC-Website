@@ -7,10 +7,10 @@ const fileTypeSchema = new mongoose.Schema(
       type: [String],
       validate: {
         validator: function (arr) {
-          return arr.every(f => /^(\.[a-z0-9]+)+$/i.test(f));
+          return arr.every(f => /^(\.[a-z0-9]+)+$/.test(f));
         },
         message: props => {
-          const invalid = props.value.filter(f => !/^(\.[a-z0-9]+)+$/i.test(f));
+          const invalid = props.value.filter(f => !/^(\.[a-z0-9]+)+$/.test(f));
           return `${invalid.join(", ")} ${invalid.length > 1 ? "are" : "is"} not valid format(s)`;
         }
       }

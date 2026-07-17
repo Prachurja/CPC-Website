@@ -2,10 +2,8 @@ import { useState } from "react";
 import BasicInfo from "@/components/auth/BasicInfo";
 import HackerrankInfo from "@/components/auth/HackerrankInfo";
 import SessionInfo from "@/components/auth/SessionInfo";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/useAuth";
 import api from "@/utils/api";
-import callWithLoading from "@/utils/callWithLoading";
 
 const Signup = () => {
   const [page, setPage] = useState(1);
@@ -22,10 +20,9 @@ const Signup = () => {
   })
   const [registrationDataErrors, setRegistrationDataErrors] = useState({})
 
-  const navigate = useNavigate()
   const { setUser } = useAuth()
 
-  const [signupLoading, setSignupLoading] = useState(false)
+  const [signupLoading] = useState(false)
 
   return (
     <>
@@ -97,7 +94,7 @@ const Signup = () => {
         
         const res = await api.post("/auth/sign-up", formData)
         setUser(res.data.user)
-      }} navigateTo={"/tutorials"} />}
+      }} />}
     </>
   );
 };

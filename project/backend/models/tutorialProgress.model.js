@@ -4,8 +4,7 @@ const tutorialProgressSchema = new mongoose.Schema(
   {
     user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: [true, "User is required."],
+      ref: "User"
     },
 
     tutorial: {
@@ -34,7 +33,18 @@ const tutorialProgressSchema = new mongoose.Schema(
         at: {
           type: Date,
         },
+
+        mode: {
+          type: String,
+          enum: {
+            values: ["student", "teacher", "guest"],
+            message: "Mode must be either 'student', 'teacher', or 'guest'.",
+          },
+          default: "guest",
+        },
       },
+
+      required: [true, "Current view is required."],
 
       validate: [
         {

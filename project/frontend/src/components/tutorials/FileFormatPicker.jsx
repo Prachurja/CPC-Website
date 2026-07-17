@@ -1,4 +1,4 @@
-const FileFormatPicker = ({ value, onChange }) => {
+const FileFormatPicker = () => {
   return <div />;
 };
 

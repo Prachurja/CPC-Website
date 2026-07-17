@@ -1,5 +1,5 @@
 import { Separator } from "@/components/ui/separator";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/useAuth";
 import CreateTutorialButton from "@/components/tutorials/CreateTutorialButton";
 import ClubLeaderboard from "@/components/tutorials/ClubLeaderboard";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ const Tutorials = () => {
         <h2 className="uppercase font-semibold">Sort</h2>
       </div>
       <div className="py-15 flex-1">
-        {user?.role === "admin" && <CreateTutorialButton />}
+        {user?.role === "moderator" || user?.role === "admin" && <CreateTutorialButton />}
         <h1 className="font-bold text-5xl">Tutorials</h1>
       </div>
     </div>

@@ -11,7 +11,7 @@ import Tutorials from "./pages/Tutorials";
 import Assignments from "./pages/Assignments";
 import VerifyAccounts from "./pages/VerifyAccounts";
 
-import { useAuth } from "./context/AuthContext";
+import { useAuth } from "./context/useAuth";
 import { Toaster } from "sonner";
 import RequireAuth from "./components/guards/RequireAuth";
 import RequireModerator from "./components/guards/RequireModerator";

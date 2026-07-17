@@ -1,16 +1,12 @@
 import { useState } from "react";
-import { showToast } from "@/utils/showToast";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/useAuth";
 import api from "@/utils/api";
-import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import logo from "@/assets/logo.png";
 import FieldWithError from "@/components/utils/FieldWithError";
 import SchoolOrHomeToggle from "@/components/auth/SchoolOrHomeToggle";
 import SubmitButton from "@/components/utils/SubmitButton";
-import callWithLoading from "@/utils/callWithLoading";
-import { Spinner } from "@/components/ui/spinner";
 
 const Login = () => {
   const [registrationData, setRegistrationData] = useState({
@@ -18,8 +14,9 @@ const Login = () => {
     password: "",
     temporary: true
   })
-  const [registrationDataErrors, setRegistrationDataErrors] = useState({})
+  const [registrationDataErrors] = useState({})
   const { setUser } = useAuth()
+  const navigate = useNavigate()
 
   return (
     <div className="flex px-60 py-12 justify-between">
@@ -50,7 +47,7 @@ const Login = () => {
           <SubmitButton size="lg" type="button" onClick={async () => {
             const res = await api.post("/auth/login", registrationData)
             setUser(res.data.user)
-          }} navigateTo="/tutorials">Submit</SubmitButton>
+          }} navigate={() => navigate("/tutorials")}>Submit</SubmitButton>
         </div>
       </div>
       <div className="flex flex-col gap-7 items-center mt-5">

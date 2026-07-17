@@ -7,6 +7,7 @@ export default function Loadable({ loadData, children }) {
 
   useEffect(() => {
     callWithLoading(loadData, setLoading);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return loading ? <Spinner /> : children
