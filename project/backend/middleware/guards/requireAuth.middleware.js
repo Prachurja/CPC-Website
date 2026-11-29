@@ -10,10 +10,11 @@ const requireAuth = (req, res, next) => {
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.userId = decoded.userId;
-    next();
   } catch {
     return res.status(401).json({ success: false, message: "You need to be logged in to access this route" });
   }
+
+  next();
 };
 
 export default requireAuth;

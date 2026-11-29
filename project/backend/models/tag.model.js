@@ -22,6 +22,16 @@ const tagSchema = new Schema(
       match: [/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/, "Color must be a valid hex code (e.g. #fff or #1a2b3c)"],
     },
 
+    contentAllowed: {
+      type: Boolean,
+      default: false
+    },
+
+    submissionAllowed: {
+      type: Boolean,
+      default: true
+    },
+
     editPermissions: {
         type: {
             renamable: {
@@ -36,8 +46,7 @@ const tagSchema = new Schema(
                 type: Boolean,
                 default: true
             }
-        },
-        default: () => ({})
+        }
     }
   },
   { timestamps: true }

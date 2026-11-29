@@ -2,15 +2,20 @@ import multer from "multer";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
-function handleMulterUpload(configs) {
-  const multerUpload = multer({
-    storage: multer.memoryStorage(),
-    limits: { fileSize: MAX_FILE_SIZE },
-  });
+const multerUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_FILE_SIZE },
+});
 
-  const fields = configs.map(({ fieldName }) => ({ name: fieldName }));
+async function handleMulterUpload(req, res, next) {
+  try {
+    const configs = req.multerUploadConfigs;
+    if (!configs || !configs.length) {
+      return res.status(500).json({ success: false, message: "No multer upload configs provided" });
+    }
 
-  return async (req, res, next) => {
+    const fields = configs.map(({ fieldName }) => ({ name: fieldName }));
+
     // --- MULTER PASS ---
     await new Promise((resolve, reject) => {
       multerUpload.fields(fields)(req, res, (err) => {
@@ -89,13 +94,18 @@ function handleMulterUpload(configs) {
         const file = files[i];
         const name = file.originalname.toLowerCase();
 
-        const isAllowed = allowed.some((fmt) => name.endsWith(fmt));
+        // Preserve original filename for downstream storage/display
+        file.custom = { ...file.custom, fileName: file.originalname };
 
-        if (!isAllowed) {
+        const matchedFormat = allowed.find((fmt) => name.endsWith(fmt));
+
+        if (!matchedFormat) {
           const label = files.length === 1 ? fieldName : `${fieldName}[${i}]`;
           messages.push(
             `${label} must be one of (${allowed.join(", ")}), but received: ${file.originalname}`
           );
+        } else {
+          file.custom = { ...file.custom, format: matchedFormat };
         }
       }
 
@@ -109,8 +119,15 @@ function handleMulterUpload(configs) {
       return res.status(400).json({ success: false, message: messages });
     }
 
+    // Stash the resolved Cloudinary resource type per field for cloudinaryUpload
+    req.cloudinaryResourceTypes = Object.fromEntries(
+      resolvedConfigs.map((c) => [c.fieldName, c.cloudinaryResourceType ?? "raw"])
+    );
+
     next();
-  };
+  } catch (err) {
+    next(err);
+  }
 }
 
 export default handleMulterUpload;

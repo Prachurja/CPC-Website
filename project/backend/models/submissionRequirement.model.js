@@ -2,11 +2,11 @@ import mongoose from "mongoose";
 
 const submissionRequirementSchema = new mongoose.Schema(
   {
-    description: {
+    name: {
       type: String,
-      required: [true, "Description is required."],
       trim: true,
     },
+    description: String,
     fileType: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Tag",

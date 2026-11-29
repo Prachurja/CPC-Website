@@ -7,6 +7,8 @@ import usersRouter from "./routers/users.router.js";
 import levelsRouter from "./routers/levels.router.js"
 import tutorialsRouter from "./routers/tutorials.router.js";
 import tagsRouter from "./routers/tags.router.js"
+import submissionRequirementsRouter from "./routers/submissionRequirements.router.js"
+import levelSubmissionsRouter from "./routers/levelSubmissions.router.js"
 import errorHandler from "./middleware/errorHandler.middleware.js";
 import "./models/index.js";
 
@@ -48,6 +50,8 @@ app.use("/users", usersRouter);
 app.use("/levels", levelsRouter);
 app.use("/tutorials", tutorialsRouter);
 app.use("/tags", tagsRouter)
+app.use("/submission-requirements", submissionRequirementsRouter)
+app.use("/level-submissions", levelSubmissionsRouter)
 
 app.use(errorHandler);
 

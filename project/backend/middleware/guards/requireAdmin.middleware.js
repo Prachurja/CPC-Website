@@ -1,23 +1,21 @@
 import User from "../../models/user.model.js";
+import requireAuth from "./requireAuth.middleware.js";
 
 const requireAdmin = async (req, res, next) => {
-  try {
-    if (!req.userId) console.error("requireModerator: req.userId is undefined — did you forget requireAuth?");
-    const user = await User.findById(req.userId);
-    if (req.userId && !user) console.error(`requireModerator: No user found for userId ${req.userId} — account may have been deleted.`);
+  // First check authentication
+  requireAuth(req, res, () => {
+    // If auth passed, check role
+    const userId = req.userId;
 
-    if (!user) {
-      return res.status(404).json({ success: false, message: "The user was not found" });
-    }
-
-    if (user.role !== "admin") {
-      return res.status(403).json({ success: false, message: "You need to be a admin to access this route" });
-    }
-
-    next();
-  } catch (err) {
-    next(err);
-  }
+    User.findById(userId)
+      .then(user => {
+        if (!user || user.role !== "admin") {
+          return res.status(403).json({ success: false, message: "You need to be a admin to access this route" });
+        }
+        next();
+      })
+      .catch(next);
+  });
 };
 
 export default requireAdmin;

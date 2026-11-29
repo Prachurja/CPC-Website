@@ -25,9 +25,9 @@ export default function Navbar() {
 
   const isModeratorOrAdmin = user?.role === "moderator" || user?.role === "admin";
   const isAdmin = user?.role === "admin";
-
+ 
   return (
-    <nav className="w-full flex items-center justify-between p-3 bg-sidebar text-background">
+    <nav className="w-full flex items-center justify-between h-20 px-3 shrink-0 bg-sidebar text-background shadow-lg z-1 border-b border-background sticky top-0">
       {/* Logo */}
       <Link to="/tutorials" className="flex gap-3 items-center">
         <img src={logo} alt="CPC Logo" className="h-15" />

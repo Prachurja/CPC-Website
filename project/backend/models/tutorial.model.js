@@ -20,6 +20,19 @@ const tutorialSchema = new Schema(
     thumbnail: {
       url: String,
       publicId: String,
+      format: {
+        type: String,
+        default: "",
+      },
+      fileName: {
+        type: String,
+        default: "",
+      },
+      mode: {
+        type: String,
+        enum: ["light", "dark"],
+        default: "dark",
+      },
     },
 
     tutorialType: {
@@ -72,7 +85,13 @@ const tutorialSchema = new Schema(
       default: "hidden"
     },
 
-    classDate: Date
+    classDate: Date,
+
+    maxPoints: {
+      type: Number,
+      default: 0,
+      min: 0,
+    }
   },
   { timestamps: true }
 );

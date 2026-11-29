@@ -5,6 +5,8 @@ export const INITIAL_FILETYPES = [
     submissionDescription: "",
     formats: [".jpg", ".jpeg", ".png", ".webp"],
     color: "#F59E0B",
+    contentAllowed: true,
+    submissionAllowed: true,
     editPermissions: {
       renamable: false,
       deletable: false,
@@ -15,17 +17,20 @@ export const INITIAL_FILETYPES = [
     systemName: "video",
     formats: [".mp4", ".mov", ".webm"],
     color: "#EC4899",
+    contentAllowed: true,
+    submissionAllowed: true,
     editPermissions: {
       renamable: false,
       deletable: false,
     },
   },
   {
-    displayName: "Youtube URL",
+    displayName: "YouTube URL",
     systemName: "youtubeUrl",
     formats: [],
-    submissionExcluded: true,
     color: "#EF4444",
+    contentAllowed: true,
+    submissionAllowed: false,
     editPermissions: {
       renamable: false,
       deletable: false,
@@ -36,6 +41,8 @@ export const INITIAL_FILETYPES = [
     systemName: "python",
     formats: [".py"],
     color: "#3B82F6",
+    contentAllowed: false,
+    submissionAllowed: true,
     editPermissions: {
       renamable: false,
       deletable: false,
@@ -46,6 +53,8 @@ export const INITIAL_FILETYPES = [
     systemName: "scratch",
     formats: [".sb3"],
     color: "#F97316",
+    contentAllowed: false,
+    submissionAllowed: true,
     editPermissions: {
       renamable: false,
       deletable: false,

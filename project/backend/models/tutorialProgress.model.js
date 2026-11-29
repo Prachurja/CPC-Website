@@ -61,7 +61,11 @@ const tutorialProgressSchema = new mongoose.Schema(
             "'section' and 'at' must be provided together.",
         },
       ],
-    }
+    },
+    earnedPoints: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,

@@ -3,10 +3,10 @@ import { INITIAL_FILETYPES } from "../constants/fileType.constant.js";
 
 async function fileTypeSeed() {
   for (const fileType of INITIAL_FILETYPES) {
-    const existing = await FileType.findOne({ displayName: fileType.displayName });
+    const existing = await FileType.findOne({ systemName: fileType.systemName });
 
     if (existing) {
-      await FileType.findByIdAndUpdate(existing._id, fileType, {runValidators: true, returnDocument: "after"});
+      await FileType.findByIdAndUpdate(existing._id, fileType, { runValidators: true, returnDocument: "after" });
     } else {
       await FileType.create(fileType);
     }

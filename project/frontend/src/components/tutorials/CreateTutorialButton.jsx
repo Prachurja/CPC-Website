@@ -18,8 +18,9 @@ import { FieldGroup } from "@/components/ui/field";
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 
-import { CreatableSelect } from "../utils/CreatableSelect";
+import { TagSelect } from "../utils/TagSelect";
 
 import FieldWithError from "@/components/utils/FieldWithError";
 import FileUploadWithError from "@/components/utils/FileUploadWithError";
@@ -33,6 +34,7 @@ const CreateTutorialButton = () => {
     thumbnail: null,
     tutorialType: undefined,
     fileTypes: [],
+    isPublic: false,
   });
   const [tutorialDataErrors, setTutorialDataErrors] = useState({});
 
@@ -47,7 +49,8 @@ const CreateTutorialButton = () => {
   };
 
   const loadFileTypes = async () => {
-    setFileTypes((await api.get("/tags?type=FileType", { skipSuccessToast: true })).data.tags);
+    const tags = (await api.get("/tags?type=FileType", { skipSuccessToast: true })).data.tags;
+    setFileTypes(tags.filter((fileType) => fileType.submissionAllowed));
   };
 
   const handleChange = (field, value) => {
@@ -70,6 +73,7 @@ const CreateTutorialButton = () => {
       thumbnail: null,
       tutorialType: undefined,
       fileTypes: [],
+      isPublic: false,
     });
 
     setTutorialDataErrors({});
@@ -82,6 +86,7 @@ const CreateTutorialButton = () => {
     if (tutorialData.tutorialType) formData.append("tutorialType", tutorialData.tutorialType);
     tutorialData.fileTypes.forEach((id) => formData.append("fileTypes", id));
     if (tutorialData.thumbnail) formData.append("thumbnail", tutorialData.thumbnail);
+    formData.append("visibility", tutorialData.isPublic ? "public" : "hidden");
 
     const res = await api.post("/tutorials", formData);
     tutorialProgressRef.current = res.data.tutorialProgress;
@@ -117,7 +122,7 @@ const CreateTutorialButton = () => {
 
           <FileUploadWithError
             fieldName="thumbnail"
-            fieldNameLabel="Upload Thumbnail"
+            fieldNameLabel="Thumbnail"
             errorsObject={tutorialDataErrors}
             dataObject={tutorialData}
             setDataObject={setTutorialData}
@@ -127,7 +132,7 @@ const CreateTutorialButton = () => {
 
           <FieldWithError fieldName="tutorialType" errorsObject={tutorialDataErrors}>
             <Loadable loadData={loadTutorialTypes}>
-              <CreatableSelect
+              <TagSelect
                 value={tutorialData.tutorialType}
                 onChange={(v) => handleChange("tutorialType", v)}
                 tags={tutorialTypes}
@@ -161,12 +166,13 @@ const CreateTutorialButton = () => {
                     setTutorialTypes([...tutorialTypes, res.data.tag])
                   }
                 }}
+                creatable={true}
               />
             </Loadable>
           </FieldWithError>
           <FieldWithError fieldName="fileTypes" errorsObject={tutorialDataErrors}>
             <Loadable loadData={loadFileTypes}>
-              <CreatableSelect
+              <TagSelect
                 value={tutorialData.fileTypes}
                 onChange={(v) => handleChange("fileTypes", v)}
                 tags={fileTypes}
@@ -201,9 +207,18 @@ const CreateTutorialButton = () => {
                     setFileTypes([...fileTypes, res.data.tag])
                   }
                 }}
+                creatable={true}
               />
             </Loadable>
           </FieldWithError>
+
+          <div className="flex items-center gap-3">
+            <Switch
+              checked={tutorialData.isPublic}
+              onCheckedChange={(checked) => handleChange("isPublic", checked)}
+            />
+            <p>Public</p>
+          </div>
         </FieldGroup>
 
         <DialogFooter>

@@ -4,16 +4,16 @@ import { toast } from "sonner";
 import { useAuth } from "@/context/useAuth";
 import { Spinner } from "../ui/spinner";
 
-function RequireAuth({ children }) {
+function RequireAuth({ children, redirect = "/login", showToast = true }) {
   const { user, authLoading } = useAuth();
 
   useEffect(() => {
-    if (!authLoading && !user) toast.error("You need to be logged in to access this page.");
-  }, [authLoading]);
+    if (!authLoading && !user && showToast) toast.error("You need to be logged in to access this page.");
+  }, [authLoading, showToast]);
 
-  if(authLoading) return <Spinner />
+  if (authLoading) return <Spinner />;
 
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to={redirect} replace />;
   return children;
 }
 

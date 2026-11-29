@@ -1,23 +1,33 @@
 import mongoose from "mongoose";
-import LevelStatus from "./levelStatus.model.js";
 
 const levelSchema = new mongoose.Schema({
-  name: String,
-  thumbnail: {
-    url: String,
-    publicId: String,
-    format: String,
+  tutorial: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Tutorial",
+    required: [true, "Tutorial is required"],
   },
-  content: {
-    url: String,
-    publicId: String,
-    format: String,
-    fileType: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Tag"
+  name: String,
+  content: [
+    {
+      url: String,
+      publicId: String,
+      format: String,
+      fileType: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Tag"
+      },
     },
+  ],
+  currentFileType: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Tag"
   },
   submissionRequirements: [{ type: mongoose.Schema.Types.ObjectId, ref: "SubmissionRequirement" }],
+  maxPoints: {
+    type: Number,
+    default: 0,
+    min: 0,
+  },
 });
 
 const Level = mongoose.model("Level", levelSchema);

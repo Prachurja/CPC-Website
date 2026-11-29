@@ -1,7 +1,7 @@
 import { v2 as cloudinary } from "cloudinary";
 import streamifier from "streamifier";
 
-const uploadFile = (file) => {
+const uploadFile = (file, resourceType) => {
   cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
@@ -11,7 +11,7 @@ const uploadFile = (file) => {
   return new Promise((resolve, reject) => {
     const cloudinaryStream = cloudinary.uploader.upload_stream(
       {
-        resource_type: "auto",
+        resource_type: resourceType,
       },
       (error, result) => {
         if (error) return reject(error);

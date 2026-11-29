@@ -1,12 +1,12 @@
 import { Spinner } from "@/components/ui/spinner";
 import api from "@/utils/api";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, memo } from "react";
 import callWithLoading from "@/utils/callWithLoading";
-import { Marquee } from "@/components/ui/marquee";
 
-const ClubLeaderboard = () => {
+const ClubLeaderboard = ({ refreshRate }) => {
   const [leaderboardLoading, setLeaderboardLoading] = useState(true)
   const [topUsers, setTopUsers] = useState({})
+  const [tick, setTick] = useState(0)
 
   useEffect(() => {
     async function fetchLeaderboard() {
@@ -52,30 +52,33 @@ const ClubLeaderboard = () => {
     fetchLeaderboard()
   }, [])
 
+  useEffect(() => {
+    const interval = setInterval(() => setTick((t) => t + 1), refreshRate*1000)
+    return () => clearInterval(interval)
+  }, [])
+
+  const pickedUsers = useMemo(
+    () =>
+      [topUsers.first, topUsers.second, topUsers.third]
+        .filter(Boolean)
+        .filter((group) => group.length > 0)
+        .map((group) => group[Math.floor(Math.random() * group.length)]),
+    [topUsers, tick]
+  )
+
   return (
     <>
-      {leaderboardLoading ? <Spinner /> : <Marquee vertical className="h-30" style={{ "--duration": `${Math.ceil(Object.values(topUsers).flat().length * 0.5)}s` }} >{
-        <div className="flex justify-center">
-          <div className="flex flex-col font-semibold text-sm">
-            <div className="flex flex-col gap-3">
-              {topUsers.first && <div className="flex flex-col gap-1">
-                <p>🥇 First</p>
-                <ul className="font-medium">{topUsers.first.map(({_id, fullName}) => <li key={_id}>{fullName}</li>)}</ul>
-              </div>}
-              {topUsers.second && <div className="flex flex-col gap-1">
-                <p>🥈 Second</p>
-                <ul className="font-medium">{topUsers.second.map(({_id, fullName}) => <li key={_id}>{fullName}</li>)}</ul>
-              </div>}
-              {topUsers.third && <div className="flex flex-col gap-1">
-                <p>🥉 Third</p>
-                <ul className="font-medium">{topUsers.third.map(({_id, fullName}) => <li key={_id}>{fullName}</li>)}</ul>
-              </div>}
-            </div>
-          </div>
-        </div>
-      }</Marquee>}
+      {leaderboardLoading ? (
+        <Spinner />
+      ) : (
+        <ol className="list-none pl-5 font-semibold text-sm">
+          {pickedUsers.map(({ _id, fullName }, i) => (
+            <li key={_id}>{`${i + 1}) ${fullName}`}</li>
+          ))}
+        </ol>
+      )}
     </>
   )
 }
 
-export default ClubLeaderboard
+export default memo(ClubLeaderboard)
